@@ -22,3 +22,9 @@
 - B 的独立上坡限制按位移 Δx < 0 标记，涵盖斜向西移，避免仅按车头或正西档判断时漏掉倒车或斜穿。BNoWestLimit 只去掉该限制。T3 还需用实测动作验证。
 - D 取 40 m 见方，盲道止于 y=34 m。东路折向北进入独立目标区，DSealed 在入口补 2 m 厚的墙，保留同一合法目标格，供后续区分目标非法与道路隔断。几何与探针见 [T1 回执](runs/T1/SUMMARY.md)。
 - 0.2 m 固定栅格按每米 5 格计算，并与格线 i/5 比较。直接除以 0.2 会将 0.6 m 归入前一格，单纯乘 5 又会把紧邻 15.8 m 左侧的浮点数归入墙。保留 [T1_scenes](../tests/T1_scenes.cpp) 的逐格边界回归。T10 的负坐标和可变分辨率需另行验证。
+
+## D10 · 2026-12-13 · T2 连续足迹接口、采样上限与转向门控
+
+- 在 [footprint.hpp](../include/nav_goal/footprint.hpp) 引入最小只读栅格接口 `TerrainMap` 及 `SceneMap` 适配器（支持任意原点、分辨率与负栅格索引），同时保留 `const Scene&` 重载。这样 T2/T3/T4/T5 直接使用静态 `Scene`，T10/T11 的分块 `MapSnapshot` 无需改动足迹核心即可接入。反例与代价：多一次虚函数查询，但每采样仅覆盖约 70–120 格，离线验证耗时仍在毫秒内。
+- 单姿态足迹用精确二维 OBB 与栅格正方形分离轴（SAT）求交，并设微小边界容差 `touch_eps <= 1e-12 * scale` 消除 `cos(π/2)` 浮点残留引发的零面积邻格误触，同时默认加 `margin_m = 0.02 m` 保守单边裕度与 `max_corner_step_m = 0.04 m`（`max_translation_step_m = 0.04 m`、`max_rotation_step_rad = 0.03 rad`、`max_samples = 65536`）。在线性位姿插值下 $\tfrac{1}{2}(\Delta s + R|\Delta\theta|)\le \text{margin\_m}$，同时在 C 场景 1.6 m 窄道 `(14.9, 18.1)` 保留 0.08 m 净空。离散采样不宣称一般连续完备（见 [T2 回执](runs/T2/SUMMARY.md) 中粗步长与零裕度对照）。
+- 遵循“碰撞包络与地形分数分开”与“硬障碍优先”：整车膨胀包络检查硬障碍、越界与未知（同姿态按 `Invalid > HardObstacle > OutOfBounds > Unknown` 归因），中心格按实际车头分箱检查精度与风险分（通行 0.35、原地转向 0.65，均含等）。纯转向在确认底盘 `supports_pivot` 后先扫全弧碰撞包络，再校验地形 `pivot_allowed` 与扫过方向区间的 `pivot_threshold`，保证 C 窄道横摆优先报 `hard_obstacle` 而 B 坡面无墙时报 `pivot_disallowed_by_terrain`。回归测试见 [T2_footprint](../tests/T2_footprint.cpp)。

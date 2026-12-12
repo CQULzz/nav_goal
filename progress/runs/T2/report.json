@@ -1,0 +1,19 @@
+{
+  "task": "T2",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T1_scenes",
+    "T2_footprint"
+  ],
+  "sha256": {
+    "SUMMARY.md": "727293f5e6d9bdc7f7cd92bc4b2fd8d2035f064edece81b0b8aef6b491ce9011",
+    "sweeps.csv": "6713d2156df03bbffec811905a68459756f12f8c78be72a042ee9496ab1de09a"
+  },
+  "utc": "2026-12-12T19:27:54+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T2",
+  "exit_code": 0
+}
