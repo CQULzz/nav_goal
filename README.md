@@ -2,7 +2,11 @@
 
 一辆车在窄谷尽头发现前路被封，车头向北，原地无法转身。它能否保持车头朝北倒退到开阔处，再调头去另一个岔口？这个项目用八方向可通过性图研究**如何在一次未知环境导航中保留这种可执行的路线，以及为此构图是否值得**。
 
-[当前任务与回执](progress/STATUS.md) · [给 AI 的提示词](PROMPTS.md) · [协作协议](AGENTS.md) · [逐项验收](tasks/TASK_BREAKDOWN.md) · [算法设计](design/CONTRACTS.md)
+**复制这句话给 AI 即可接力**
+
+> 请按 https://github.com/CQULzz/nav_goal 的 AGENTS.md 接力完成下一项，验收后推送。
+
+[接力必读 AGENTS.md](AGENTS.md) · [当前进度](progress/STATUS.md) · [任务书](tasks/TASK_BREAKDOWN.md) · [算法设计](design/CONTRACTS.md)
 
 ## 在另一台电脑开工
 
@@ -12,7 +16,7 @@ cd nav_goal
 python3 scripts/bootstrap.py
 ```
 
-脚本先打印下一张任务卡，再配置、编译和执行离线回归。第一次开发代码前读 [AGENTS.md](AGENTS.md) 和 [断点](progress/HANDOFF.md)。仓内直接维护源码、测试、任务书和证据。没有子模块，不需原电脑目录、其他源码仓、ROS、模型权重、外部地图或聊天记录。脚本不联网，不安装软件，不操作远端。
+脚本先打印下一张任务卡，再配置、编译和执行离线回归。仓内直接维护源码、测试、任务书和证据。没有子模块，不需原电脑目录、其他源码仓、ROS、模型权重、外部地图或聊天记录。脚本不联网，不安装软件，不操作远端。
 
 | 操作 | 本机条件 |
 |---|---|
@@ -49,16 +53,7 @@ flowchart LR
   E --> I
 ```
 
-## 常用命令
-
-在仓库根目录运行。把 T1 替换成脚本打印的实际编号。
-
-| 命令 | 效果 |
-|---|---|
-| `python3 scripts/bootstrap.py --status` | 只读校验回执和进度，显示下一项 |
-| `python3 scripts/bootstrap.py --start T1` | 查看卡片，创建或保留本任务回执草稿 |
-| `python3 scripts/bootstrap.py --verify` | 同默认命令，编译和运行所有快测，不推进进度 |
-| `python3 scripts/bootstrap.py --finish T1` | 复测并校验专项、摘要与证据，生成回执，刷新进度。仍需审阅、提交和推送 |
+## 代码入口
 
 源码入口为 [model.hpp](include/nav_goal/model.hpp) 和 [model.cpp](src/model.cpp)。新增 .cpp 源文件要加入 [CMakeLists.txt](CMakeLists.txt) 的 nav_goal 库。测试可参考 [T0_contract.cpp](tests/T0_contract.cpp) 和 [T0_relay.py](tests/T0_relay.py)。构建输出在 `build/offline/`，可删除本地构建缓存后重新配置。回执保存在 `progress/runs/`，请勿清理。
 
