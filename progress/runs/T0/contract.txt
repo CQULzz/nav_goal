@@ -1,0 +1,13 @@
+8 heading bins, reverse, pivot, unknown and invalid inputs passed
+test_draft_is_not_proof (__main__.HandoffTest) ... ok
+test_empty_or_malformed_csv (__main__.HandoffTest) ... ok
+test_empty_or_skipped_tests (__main__.HandoffTest) ... ok
+test_missing_suite (__main__.HandoffTest) ... ok
+test_next (__main__.HandoffTest) ... ok
+test_order_and_dependencies (__main__.HandoffTest) ... ok
+test_receipt_integrity (__main__.HandoffTest) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.009s
+
+OK

@@ -1,0 +1,17 @@
+{
+  "task": "T0",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay"
+  ],
+  "sha256": {
+    "SUMMARY.md": "d8972f184db5f0f2c97978e5effe2e0fbd7b6ae2e7bc9d851aedafa30d8faa4a",
+    "contract.txt": "e99aa95b3892e3f4abcd497502d1b5c55529b9dd6813fc528ce961655a50e417"
+  },
+  "utc": "2026-12-12T18:58:42+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T0",
+  "exit_code": 0
+}
