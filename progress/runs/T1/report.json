@@ -1,0 +1,18 @@
+{
+  "task": "T1",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T1_scenes"
+  ],
+  "sha256": {
+    "SUMMARY.md": "80c61b98f78689a09eacef16b7746307e63c81d9c5d544c3bc94fba573195af6",
+    "scenes.csv": "e47a565c06653667bceb463d0b7fdb4e6b4ce3693d5a7f4c175ef45a7a6c0de3"
+  },
+  "utc": "2026-12-12T19:08:23+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T1",
+  "exit_code": 0
+}
