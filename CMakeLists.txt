@@ -26,6 +26,12 @@ target_link_libraries(compare PRIVATE nav_goal)
 add_executable(ablate apps/ablate.cpp)
 target_link_libraries(ablate PRIVATE nav_goal)
 
+add_executable(benchmark apps/benchmark.cpp)
+target_link_libraries(benchmark PRIVATE nav_goal)
+target_compile_definitions(benchmark PRIVATE
+  BENCH_COMPILER="${CMAKE_CXX_COMPILER_ID}-${CMAKE_CXX_COMPILER_VERSION}"
+  BENCH_BUILD="$<CONFIG>")
+
 enable_testing()
 find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
 # Adding tests/T1_scenes.cpp or tests/T1_scenes.py registers a standalone test.
@@ -38,6 +44,8 @@ foreach(suite IN LISTS suites)
     add_test(NAME ${name} COMMAND $<TARGET_FILE:${name}>)
   elseif(name STREQUAL "T18_ablation")
     add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}" "${suite}" $<TARGET_FILE:ablate>)
+  elseif(name STREQUAL "T19_benchmark")
+    add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}" "${suite}" $<TARGET_FILE:benchmark>)
   elseif(name STREQUAL "T17_baselines")
     add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}" "${suite}" $<TARGET_FILE:compare>)
   elseif(name STREQUAL "T16_replay")

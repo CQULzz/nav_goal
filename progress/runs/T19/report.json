@@ -1,0 +1,37 @@
+{
+  "task": "T19",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T10_tiles",
+    "T11_fusion",
+    "T12_repair",
+    "T13_prune",
+    "T14_frontier",
+    "T15_recovery",
+    "T16_replay",
+    "T17_baselines",
+    "T18_ablation",
+    "T18_interpolation",
+    "T19_benchmark",
+    "T1_scenes",
+    "T2_footprint",
+    "T3_motion",
+    "T4_scc",
+    "T5_dense",
+    "T6_seeds",
+    "T7_sparse",
+    "T8_route",
+    "T9_mvp"
+  ],
+  "sha256": {
+    "SUMMARY.md": "b0d21f13951be453705e9b02eb2a72adf9ce012ecffe2d469e24d23598e3b464",
+    "timing.csv": "856d1c5e57abb8264cd742ca0b0c01c5c1c44739f6e8a7bafc2b511f4e25d7cb"
+  },
+  "utc": "2026-12-13T08:09:49+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T19",
+  "exit_code": 0
+}
