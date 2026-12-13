@@ -132,6 +132,7 @@ FrontierPlan plan_frontier(const MapSnapshot& map, const RepairView& view, const
       c.outbound = route.cost;
       c.return_cost = inf;
       c.reachable = route.ok();
+      c.arrival = route.gear_out;
       if (plan.kind == PlanKind::NoFrontier) plan.kind = PlanKind::Unreachable;
       if (!c.reachable || route.legs.empty()) continue;
       const auto& back = returns[id][k][static_cast<unsigned>(route.gear_out)];

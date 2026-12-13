@@ -18,6 +18,7 @@ struct FrontierCandidate {
   HubId hub{};
   Pose pose{};
   bool reachable{}, risky{};  // Risk evaluated only for nonempty real prefixes.
+  Gear arrival{Gear::None};  // Gear used to price the return from this prefix.
   // Distance (m) and alignment (rad) are raw. Return cost includes
   // turning around at the anchor, or infinity when no proof is available.
   double outbound{}, distance{}, alignment{}, return_cost{}, penalty{};
