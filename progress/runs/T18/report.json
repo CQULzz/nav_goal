@@ -1,0 +1,36 @@
+{
+  "task": "T18",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T10_tiles",
+    "T11_fusion",
+    "T12_repair",
+    "T13_prune",
+    "T14_frontier",
+    "T15_recovery",
+    "T16_replay",
+    "T17_baselines",
+    "T18_ablation",
+    "T18_interpolation",
+    "T1_scenes",
+    "T2_footprint",
+    "T3_motion",
+    "T4_scc",
+    "T5_dense",
+    "T6_seeds",
+    "T7_sparse",
+    "T8_route",
+    "T9_mvp"
+  ],
+  "sha256": {
+    "SUMMARY.md": "45c7cf7a69e69a05c89a53c9a76b811b1c50703d57fe5eaccf1b08b1a6cbebea",
+    "ablation.csv": "e4865cda7b9a7b53d3e2cf30237512ff380813d12560b20fa60c4039634aa8f5"
+  },
+  "utc": "2026-12-13T08:07:38+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T18",
+  "exit_code": 0
+}

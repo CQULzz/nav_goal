@@ -228,11 +228,23 @@ EnvelopeOutcome eval_collision_envelope(const TerrainMap& map, const Vehicle& ve
   return outcome;
 }
 
+SweepFailure yaw_risk(const Cell& cell, double yaw, const FootprintConfig& config, double& out) {
+  if (!config.interpolate_half_bins)
+    return detail::heading_risk(cell, heading_bin(yaw), config, out);
+  const auto bin = static_cast<std::size_t>(std::floor(wrap_yaw(yaw) * 8 / kPi + .5 + 1e-14)) % 16;
+  const auto status = detail::heading_risk(cell, bin / 2, config, out);
+  if (status != SweepFailure::None || bin % 2 == 0) return status;
+  double next;
+  const auto other = detail::heading_risk(cell, (bin / 2 + 1) % kHeadings, config, next);
+  if (other == SweepFailure::None) out = (out + next) / 2;
+  return other;
+}
+
 SweepFailure eval_heading_score(const TerrainQuery& center_query, double yaw_rad,
                                 double threshold, const FootprintConfig& config,
                                 SweepFailure low_score_failure, double* risk_out = nullptr) {
   double risk_score;
-  const auto status = detail::heading_risk(center_query.cell, heading_bin(yaw_rad), config, risk_score);
+  const auto status = yaw_risk(center_query.cell, yaw_rad, config, risk_score);
   if (status != SweepFailure::None) return status;
   if (risk_out) *risk_out = risk_score;
   return risk_score >= threshold ? SweepFailure::None : low_score_failure;
@@ -325,16 +337,10 @@ bool run_pivot_segment(const TerrainMap& map, const Vehicle& vehicle, double x_m
   // Phase 2: terrain pivot permission and directional interval score gating.
   // Verify heading precision (Unknown) before terrain pivot flags/thresholds.
   for (const Pose& p : sampled_poses) {
-    const std::size_t bin = heading_bin(p.yaw_rad);
-    const double score = center_query.cell.score[bin];
-    const double prec = center_query.cell.precision[bin];
-    if (!std::isfinite(score) || score < 0.0 || score > 1.0 ||
-        !std::isfinite(prec) || prec < 0.0) {
-      set_failure(result, SweepFailure::InvalidInput, p, true, center_cell);
-      return false;
-    }
-    if (prec <= config.min_precision) {
-      set_failure(result, SweepFailure::UnknownTerrain, p, true, center_cell);
+    double score;
+    const auto status = yaw_risk(center_query.cell, p.yaw_rad, config, score);
+    if (status != SweepFailure::None) {
+      set_failure(result, status, p, true, center_cell);
       return false;
     }
   }

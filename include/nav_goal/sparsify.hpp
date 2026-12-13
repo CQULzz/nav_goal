@@ -6,7 +6,7 @@
 
 namespace nav_goal {
 
-enum class Admission { Protected, Uncovered, Bridge, Shortcut, Redundant, Incomplete };
+enum class Admission { Protected, Uncovered, Bridge, Shortcut, Redundant, Incomplete, Unfiltered };
 const char* admission_name(Admission reason);
 
 struct Comparison {
@@ -35,6 +35,7 @@ struct SparseConfig {
   std::size_t max_heading_pairs{8};  // Per ordered pair of hubs.
   std::size_t max_expansions{4096};  // Total old-graph expansions per candidate.
   std::uint64_t version{};
+  bool directed_admission{true};  // T18 off keeps all candidates. Edges still require T3.
 };
 
 struct SparseStats {

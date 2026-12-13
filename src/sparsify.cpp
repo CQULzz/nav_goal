@@ -68,6 +68,7 @@ const char* admission_name(Admission reason) {
     case Admission::Shortcut: return "shortcut";
     case Admission::Redundant: return "redundant";
     case Admission::Incomplete: return "incomplete";
+    case Admission::Unfiltered: return "unfiltered";
   }
   throw std::invalid_argument("invalid admission reason");
 }
@@ -241,7 +242,16 @@ struct Builder {
       if (auto edge = connect(map, car, cfg, hub, q, other, id, log))
         outgoing.push_back(std::move(*edge));
     }
-    auto report = assess_candidate(graph, hub, incoming, outgoing, cfg.stretch, cfg.max_expansions);
+    CandidateReport report{};
+    if (cfg.directed_admission) {
+      report = assess_candidate(graph, hub, incoming, outgoing, cfg.stretch, cfg.max_expansions);
+    } else {
+      report.cell = seed.cell;
+      report.component = seed.component;
+      report.reason = Admission::Unfiltered;
+      report.predecessors = incoming.size();
+      report.successors = outgoing.size();
+    }
     report.halton = halton_sample;
     report.revisited = first_new.has_value();
     report.neighbors = neighbors.size();

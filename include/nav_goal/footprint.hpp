@@ -77,6 +77,9 @@ struct FootprintConfig {
   double pivot_threshold{0.65};
   double min_precision{0.0};
   double risk_kappa{0.0};
+  // T18 local planner only. Query the nearest of 16 headings, linearly
+  // interpolating adjacent risk scores for odd bins of the eight-channel map.
+  bool interpolate_half_bins{false};
 };
 
 struct SweepResult {
