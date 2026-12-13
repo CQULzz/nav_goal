@@ -1,6 +1,6 @@
 # 当前进度
 
-下一项 **T5 基线 · 稠密 XYθ 状态搜索**
+下一项 **T6 M3 · 方向瓶颈、门户与调头候选**
 
 运行 `python3 scripts/bootstrap.py` 查看任务全文并复测。先看[断点](HANDOFF.md)和[决策](DECISIONS.md)。
 本页由脚本按验收回执生成，手动打勾无效。X 线的前置满足后仍需对应环境。
@@ -12,8 +12,8 @@
 | T2 | M2 · 连续足迹与转向门控 | T1 | [已验收](runs/T2/SUMMARY.md) · [测试](runs/T2/report.json) |
 | T3 | M2 · 运动基元、换挡与有向代价 | T2 | [已验收](runs/T3/SUMMARY.md) · [测试](runs/T3/report.json) |
 | T4 | M3 · 旋转强连通分量与节点分裂 | T3 | [已验收](runs/T4/SUMMARY.md) · [测试](runs/T4/report.json) |
-| T5 | 基线 · 稠密 XYθ 状态搜索 | T3 | 下一项 |
-| T6 | M3 · 方向瓶颈、门户与调头候选 | T4 | 未验收 |
+| T5 | 基线 · 稠密 XYθ 状态搜索 | T3 | [已验收](runs/T5/SUMMARY.md) · [测试](runs/T5/report.json) |
+| T6 | M3 · 方向瓶颈、门户与调头候选 | T4 | 下一项 |
 | T7 | M3 · 有向覆盖、桥接与捷径准入 | T5 T6 | 未验收 |
 | T8 | M3/M5 · 可执行稀疏路径搜索 | T7 | 未验收 |
 | T9 | 里程碑 A · 静态路网与窄道脱困回放 | T8 | 未验收 |

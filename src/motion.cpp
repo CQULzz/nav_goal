@@ -143,7 +143,14 @@ const char* MotionResult::reason() const {
 MotionResult evaluate_motion(const TerrainMap& map, const Vehicle& vehicle, const Pose& start,
                              const std::vector<MotionPrimitive>& commands, Gear incoming,
                              const MotionConfig& config, std::optional<Pose> goal) {
-  detail::MotionSweep sweep{map, vehicle, config.footprint};
+  return detail::evaluate_candidate(map, vehicle, start, commands, incoming, config, goal, true);
+}
+
+MotionResult detail::evaluate_candidate(const TerrainMap& map, const Vehicle& vehicle, const Pose& start,
+                                        const std::vector<MotionPrimitive>& commands, Gear incoming,
+                                        const MotionConfig& config, std::optional<Pose> goal,
+                                        bool collect_cells) {
+  MotionSweep sweep{map, vehicle, config.footprint, collect_cells};
   MotionResult edge;
   edge.end = start;
   edge.gear_in = edge.gear_out = incoming;

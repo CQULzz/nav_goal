@@ -1,6 +1,6 @@
 #pragma once
 
-#include "nav_goal/footprint.hpp"
+#include "nav_goal/motion.hpp"
 
 namespace nav_goal::detail {
 
@@ -16,6 +16,7 @@ struct MotionSweep {
   const TerrainMap& map;
   const Vehicle& vehicle;
   const FootprintConfig& config;
+  bool collect_cells{true};
   SweepResult result{};
   std::vector<CellIndex> scratch{};
 
@@ -25,5 +26,12 @@ struct MotionSweep {
   bool pivot(const Pose& start, double delta, std::vector<Pose>& samples);
   void finish();
 };
+
+// Search candidates use the same T3 sweep and price as executable edges.
+// Only collecting and sorting the dependency union is optional.
+MotionResult evaluate_candidate(const TerrainMap& map, const Vehicle& vehicle, const Pose& start,
+                                const std::vector<MotionPrimitive>& commands, Gear incoming,
+                                const MotionConfig& config, std::optional<Pose> goal,
+                                bool collect_cells);
 
 }  // namespace nav_goal::detail

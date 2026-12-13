@@ -268,7 +268,7 @@ bool compute_steps(const Vehicle& vehicle, double ds, double abs_dyaw,
 bool run_pivot_segment(const TerrainMap& map, const Vehicle& vehicle, double x_m, double y_m,
                        double start_yaw, double delta_yaw, const FootprintConfig& config,
                        bool include_start_sample, SweepResult& result,
-                       std::vector<Pose>* trace = nullptr) {
+                       std::vector<Pose>* trace = nullptr, bool collect_cells = true) {
   const Pose start_pose{x_m, y_m, wrap_yaw(start_yaw)};
   if (!vehicle.supports_pivot) {
     set_failure(result, SweepFailure::PivotUnsupported, start_pose, false, {});
@@ -304,7 +304,7 @@ bool run_pivot_segment(const TerrainMap& map, const Vehicle& vehicle, double x_m
     if (s > 0) result.swept_yaw_rad = base_yaw + t * delta_yaw;
 
     const EnvelopeOutcome env = eval_collision_envelope(map, vehicle, p, config, pose_cells);
-    append_cells(result.affected_cells, pose_cells);
+    if (collect_cells) append_cells(result.affected_cells, pose_cells);
     if (!have_center) {
       center_query = env.center_query;
       center_cell = env.center_cell;
@@ -353,10 +353,11 @@ bool run_pivot_segment(const TerrainMap& map, const Vehicle& vehicle, double x_m
 
 bool eval_single_pose_into(const TerrainMap& map, const Vehicle& vehicle, const Pose& pose,
                            const FootprintConfig& config, SweepResult& result,
-                           std::vector<CellIndex>& scratch, detail::CenterSample* center = nullptr) {
+                           std::vector<CellIndex>& scratch, detail::CenterSample* center = nullptr,
+                           bool collect_cells = true) {
   ++result.samples_checked;
   const EnvelopeOutcome env = eval_collision_envelope(map, vehicle, pose, config, scratch);
-  append_cells(result.affected_cells, scratch);
+  if (collect_cells) append_cells(result.affected_cells, scratch);
   if (env.failure != SweepFailure::None) {
     set_failure(result, env.failure, pose, env.has_cell, env.cell);
     return false;
@@ -397,12 +398,12 @@ bool detail::MotionSweep::travel_steps(const Pose& start, double length, double 
 }
 
 bool detail::MotionSweep::sample(const Pose& pose, CenterSample& center) {
-  return eval_single_pose_into(map, vehicle, pose, config, result, scratch, &center);
+  return eval_single_pose_into(map, vehicle, pose, config, result, scratch, &center, collect_cells);
 }
 
 bool detail::MotionSweep::pivot(const Pose& start, double delta, std::vector<Pose>& samples) {
   return run_pivot_segment(map, vehicle, start.x_m, start.y_m, start.yaw_rad, delta, config,
-                           true, result, &samples);
+                           true, result, &samples, collect_cells);
 }
 
 void detail::MotionSweep::finish() { compact_cells(result.affected_cells); }
