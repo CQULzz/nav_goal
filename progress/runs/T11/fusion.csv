@@ -1,0 +1,15 @@
+case,version,dirty,mean,precision,risk,visit,status,observed,differences
+unknown,0,0,0.000000000,0.000000000,na,0,0,na,na
+first,1,1,0.200000000,1.000000000,0.200000000,1,1,na,na
+equal,2,1,0.500000000,2.000000000,0.323223305,1,1,na,na
+duplicate,2,0,0.500000000,2.000000000,0.500000000,1,1,na,na
+near_far,2,1,0.400000000,1.500000000,0.400000000,1,1,na,na
+decay_cap,2,1,0.680000000,2.000000000,0.680000000,1,1,na,na
+visited,2,4,0.950000000,1.000000000,0.950000000,2,1,na,na
+first_hit,3,1,0.000000000,0.000000000,0.000000000,2,2,na,na
+recovered,4,1,0.800000000,1.000000000,0.800000000,2,1,na,na
+hit_then_free,6,2,0.900000000,1.000000000,0.900000000,2,1,na,na
+corner,na,na,na,na,na,na,occluded,3,na
+corner_open,na,na,na,na,na,na,visible,28,na
+before_reveal,1,1,na,na,na,na,occluded,62,0
+after_reveal,2,2,na,na,na,na,visible,154,4
