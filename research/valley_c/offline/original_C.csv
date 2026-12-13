@@ -1,0 +1,2 @@
+scene,seed,step,time_s,version,observed,frame_hash,hubs,edges,x,y,yaw,action,length,turn,end_x,end_y,end_yaw,reason,frontier_x,frontier_y,risky,known_ok,truth_ok,state,wall_m
+C,42,0,0.000000000,1,312,8516473722695080108,6,8,14.900000000,24.100000000,1.570796327,stop,0.000000000,0.000000000,14.900000000,24.100000000,1.570796327,no_reachable_frontier,na,na,0,1,1,stopped,2.000000000

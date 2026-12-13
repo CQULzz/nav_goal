@@ -2,6 +2,8 @@
 
 一辆车在窄谷尽头发现前路被封，车头向北，原地无法转身。它能否保持车头朝北倒退到开阔处，再调头去另一个岔口？这个项目用八方向可通过性图研究**如何在一次未知环境导航中保留这种可执行的路线，以及为此构图是否值得**。
 
+**窄谷 C 已能从空图自主脱困。** T20 之后的[修复与 CMU AEDE 复验](research/valley_c/README.md)显示，使用全周激光时，XYθ 倒车约 16 m，在湾内调头后前进 4 m 到达。移除调头湾时，车辆保持朝北倒车约 18 m 后停车。原 T17 和 T20 报告保留修复前的测量结果。
+
 **复制这句话给 AI 即可接力**
 
 > 请按 https://github.com/CQULzz/nav_goal 的 AGENTS.md 接力完成下一项，验收后推送。
@@ -89,6 +91,6 @@ python3 scripts/plot_mvp.py build/static build/static/mvp.svg
 python3 scripts/replay.py --scene all --seed 42 --steps 100 --output build/replay
 ```
 
-也可用 `--binary` 指定可执行文件。单独选 `A` 开阔地、`B` 可绕行的单向坡、`U` 形陷阱或 `D_free` 自由选路。盲端 `D` 和封闭对照 `sealed` 的前十步固定向北，每步都检查可行性，随后自主决策。步数预算包括这十步。
+也可用 `--binary` 指定可执行文件。`all` 保留原 T16 六场景批次。单独选 `A` 开阔地、`B` 可绕行的单向坡、`U` 形陷阱或 `D_free` 自由选路。盲端 `D` 和封闭对照 `sealed` 的前十步固定向北，每步都检查可行性，随后自主决策。步数预算包括这十步。新增的 `--scene C` 和 `--scene C_no_bay` 需单独运行，两者均从第一个动作起自主决策。
 
 输出包括汇总 `episodes.csv`、每个场景的逐步记录和最终观测格，以及 [episode.svg](progress/runs/T16/episode.svg)。运行全部场景时绘制 D，单跑时绘制所选场景。结果中 `reached` 表示位置及航向达标，`stopped` 表示提前停止，`budget` 表示步数耗尽。

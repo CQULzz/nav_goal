@@ -16,6 +16,10 @@ from plot_mvp import ACTION, INK, LINE, SUB, add, label, path, read
 
 SCENES = {"A": "开阔草地", "B": "单向坡绕行", "D": "窄道盲端与岔路",
           "D_free": "岔路自由选路", "sealed": "封闭目标", "U": "U 形陷阱"}
+# Keep the original six-episode T16 batch reproducible. The paired
+# valley cases can be requested independently.
+T16_BATCH = tuple(SCENES)
+SCENES.update(C="盲端自主倒车", C_no_bay="无调头湾")
 STATUS = {"reached": "已抵达", "stopped": "已停止", "budget": "预算用尽"}
 COLORS = {"forced": "#285fb0", "reverse": ACTION["R"], "pivot": ACTION["P"], "forward": ACTION["F"]}
 TERRAIN = {"unknown": "url(#unseen)", "free": "#d1eedc", "valley": "#fefefe",
@@ -240,7 +244,7 @@ def main():
     if not args.binary.is_file():
         parser.error(f"replay executable missing at {args.binary}. Build it or specify --binary.")
     args.output.mkdir(parents=True, exist_ok=True)
-    scenes = list(SCENES) if args.scene == "all" else [args.scene]
+    scenes = list(T16_BATCH) if args.scene == "all" else [args.scene]
     summaries = {}
     columns = None
     for scene in scenes:

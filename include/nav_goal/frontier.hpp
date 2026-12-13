@@ -17,6 +17,9 @@ struct FrontierConfig {
   using Solver = RouteResult (*)(const TerrainMap&, const Roadmap&, const Vehicle&,
                                  const Pose&, const Pose&, Gear, const RouteConfig&);
   Solver solve{search_route};
+  // Enable only with rear visibility. A fallback viewpoint must be
+  // reachable in reverse on the observed map at its actual body heading.
+  bool rear_observation{};
 };
 
 struct FrontierCandidate {
@@ -29,9 +32,10 @@ struct FrontierCandidate {
   double outbound{}, distance{}, alignment{}, return_cost{}, penalty{};
   std::optional<HubId> anchor;  // Local to the supplied view.
   double score{std::numeric_limits<double>::infinity()};
+  bool rear_probe{};  // Probe direction only, never the desired body yaw.
 };
 
-enum class PlanKind { Goal, Frontier, NoFrontier, Unreachable, Unsafe, Invalid };
+enum class PlanKind { Goal, Frontier, NoFrontier, Unreachable, Unsafe, Invalid, Timeout };
 struct FrontierPlan {
   PlanKind kind{PlanKind::Invalid};
   RouteFailure goal_failure{RouteFailure::InvalidInput};
@@ -41,8 +45,9 @@ struct FrontierPlan {
   const char* reason() const;
 };
 
-// Try the actual goal first. Inspect only current frontier hubs, never
-// attaching virtual edges to the input graph. Exclusions are world cells.
+// Prefer the real goal, then the normal forward frontier set. The optional
+// rear pass checks active hubs because forward flags are component-specific.
+// Exclusions are world cells. No virtual edges are added to the graph.
 FrontierPlan plan_frontier(const MapSnapshot& map, const RepairView& view, const Vehicle& car,
                            Pose start, Pose goal, Gear gear = Gear::None,
                            const FrontierConfig& config = {},

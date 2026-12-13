@@ -94,6 +94,7 @@ NavigationConfig settings() {
   NavigationConfig cfg;
   cfg.frontier.route.radius_m = 0;  // Exact lattice attachments only.
   cfg.frontier.headings = 0x55;
+  cfg.frontier.rear_observation = sensor.fov_rad == 2 * kPi;
   cfg.frontier.distance_weight = 1.6;
   return cfg;
 }

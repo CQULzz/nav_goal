@@ -82,11 +82,13 @@ bool faces_unknown(const MapSnapshot& map, Pose p, double probe) {
 const char* FrontierPlan::reason() const {
   switch (kind) {
     case PlanKind::Goal: return "goal_route";
-    case PlanKind::Frontier: return "frontier";
+    case PlanKind::Frontier:
+      return selected && candidates[*selected].rear_probe ? "rear_frontier" : "frontier";
     case PlanKind::NoFrontier: return "no_frontier";
     case PlanKind::Unreachable: return "no_reachable_frontier";
     case PlanKind::Unsafe: return "no_known_return";
     case PlanKind::Invalid: return "invalid_input";
+    case PlanKind::Timeout: return "search_timeout";
   }
   return "invalid_input";
 }
@@ -108,33 +110,48 @@ FrontierPlan plan_frontier(const MapSnapshot& map, const RepairView& view, const
     plan.kind = PlanKind::Goal;
     return plan;
   }
-  if (plan.prefix.verdict == Verdict::Invalid || plan.prefix.verdict == Verdict::Timeout ||
-      plan.goal_failure == RouteFailure::StartRejected) return plan;
+  if (plan.prefix.verdict == Verdict::Timeout) {
+    plan.kind = PlanKind::Timeout;
+    return plan;
+  }
+  if (plan.prefix.verdict == Verdict::Invalid || plan.goal_failure == RouteFailure::StartRejected)
+    return plan;
   plan.kind = PlanKind::NoFrontier;
-  if (view.frontiers.empty()) return plan;
+  if (view.frontiers.empty() && !cfg.rear_observation) return plan;
   const auto returns = return_paths(view.graph);
   double best = inf;
-  for (const auto id : view.frontiers) {
+  std::optional<PlanKind> incomplete;
+  const auto consider = [&](HubId id, bool rear) {
     const auto& hub = view.graph.hubs()[id];
-    if (excluded.count(hub.seed.cell)) continue;
+    if (excluded.count(hub.seed.cell)) return;
     for (std::size_t k = 0; k < kHeadings; ++k) {
       if (!(hub.seed.component & cfg.headings & (1u << k))) continue;
       const auto p = hub.pose(k);
-      if (!faces_unknown(map, p, cfg.probe_m)) continue;
+      auto ray = p;
+      if (rear) ray.yaw_rad = motion_yaw(p.yaw_rad, Action::Reverse);
+      if (!faces_unknown(map, ray, cfg.probe_m)) continue;
       auto& c = plan.candidates.emplace_back();
       c.hub = id;
       c.pose = p;
+      c.rear_probe = rear;
       const double dx = goal.x_m - p.x_m, dy = goal.y_m - p.y_m;
       c.distance = std::hypot(dx, dy);
-      c.alignment = std::abs(shortest_yaw_delta(p.yaw_rad,
+      c.alignment = std::abs(shortest_yaw_delta(ray.yaw_rad,
           c.distance > 1e-8 ? std::atan2(dy, dx) : goal.yaw_rad));
       auto route = cfg.solve(map, view.graph, car, start, p, gear, cfg.route);
+      if (route.verdict == Verdict::Invalid) incomplete = PlanKind::Invalid;
+      if (route.verdict == Verdict::Timeout && !incomplete) incomplete = PlanKind::Timeout;
       c.outbound = route.cost;
       c.return_cost = inf;
       c.reachable = route.ok();
       c.arrival = route.gear_out;
       if (plan.kind == PlanKind::NoFrontier) plan.kind = PlanKind::Unreachable;
       if (!c.reachable || route.legs.empty()) continue;
+      // A pivot in place reveals nothing to a panoramic scanner. Require
+      // real progress behind the vehicle and a verified reverse arrival.
+      if (rear && (route.gear_out != Gear::Reverse ||
+                   (p.x_m - start.x_m) * std::cos(ray.yaw_rad) +
+                   (p.y_m - start.y_m) * std::sin(ray.yaw_rad) <= 1e-8)) continue;
       const auto& back = returns[id][k][static_cast<unsigned>(route.gear_out)];
       c.return_cost = back.cost;
       c.anchor = back.anchor;
@@ -153,7 +170,16 @@ FrontierPlan plan_frontier(const MapSnapshot& map, const RepairView& view, const
         plan.kind = PlanKind::Frontier;
       }
     }
+  };
+  for (const auto id : view.frontiers) consider(id, false);
+  // T12's forward-facing flag may belong to a different, unreachable
+  // rotation component. Never borrow that component or its return price.
+  if (cfg.rear_observation && !incomplete &&
+      (plan.kind == PlanKind::NoFrontier || plan.kind == PlanKind::Unreachable)) {
+    for (HubId id = 0; id < view.graph.hubs().size(); ++id) consider(id, true);
   }
+  // An exhausted budget is not evidence that the frontier is unreachable.
+  if (!plan.selected && incomplete) plan.kind = *incomplete;
   return plan;
 }
 

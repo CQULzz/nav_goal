@@ -20,6 +20,8 @@ inline Mission mission(const std::string& scene) {
   constexpr double north = kPi / 2;
   if (scene == "A") return {{4.1, 14.1, 0}, {24.1, 14.1, 0}, 0};
   if (scene == "B") return {{22.1, 12.1, kPi}, {8.1, 12.1, kPi}, 0};
+  if (scene == "C" || scene == "C_no_bay")
+    return {{14.9, 24.1, north}, {14.9, 4.1, -north}, 0};
   if (scene == "U") return {{14.9, 12.1, north}, {14.9, 24.1, north}, 0};
   if (scene == "D" || scene == "D_free" || scene == "sealed")
     return {{14.9, 6.1, north}, {32.9, 36.1, north}, scene == "D_free" ? 0u : 10u};
@@ -60,6 +62,8 @@ class Truth final : public TerrainMap {
   static SceneId base_scene(const std::string& scene) {
     if (scene == "A") return SceneId::ANoisy;
     if (scene == "B" || scene == "U") return SceneId::A;
+    if (scene == "C") return SceneId::C;
+    if (scene == "C_no_bay") return SceneId::CNoBay;
     if (scene == "D" || scene == "D_free") return SceneId::D;
     if (scene == "sealed") return SceneId::DSealed;
     throw std::invalid_argument("unknown replay scene: " + scene);

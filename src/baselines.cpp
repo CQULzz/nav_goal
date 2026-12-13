@@ -70,6 +70,7 @@ NavigationConfig baseline_config(Baseline method, std::size_t expansions) {
   cfg.frontier.route.radius_m = 0;
   cfg.frontier.route.max_expansions = expansions;
   cfg.frontier.headings = 0x55;
+  cfg.frontier.rear_observation = true;  // T17 uses a full-circle sensor.
   cfg.frontier.distance_weight = 1.6;
   if (method == Baseline::Dense) cfg.frontier.solve = dense_route;
   return cfg;
