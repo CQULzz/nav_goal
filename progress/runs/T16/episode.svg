@@ -1,0 +1,388 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="916" viewBox="0 0 1280 916" data-scene="D" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <title>有限观测下的闭环轨迹 · 窄道盲端与岔路</title>
+  <rect width="1280" height="916" fill="white" />
+  <text x="72" y="57" fill="#142e45" font-size="34" font-weight="700" text-anchor="start">有限观测下的闭环轨迹</text>
+  <text x="74" y="94" fill="#456177" font-size="17" font-weight="400" text-anchor="start">T16   /   D   窄道盲端与岔路   ·   观测半径 5.3 m   ·   种子 42</text>
+  <text x="1226" y="55" fill="#007b68" font-size="25" font-weight="700" text-anchor="end">已抵达</text>
+  <text x="1226" y="91" fill="#456177" font-size="17" font-weight="500" text-anchor="end">模拟时间 104.0 s</text>
+  <g transform="translate(74 130)">
+    <defs>
+      <pattern id="unseen" width="10" height="10" patternUnits="userSpaceOnUse">
+        <rect width="10" height="10" fill="#f3f6f9" />
+        <path d="M0 10L10 0" fill="none" stroke="#e3e9ee" stroke-width="1" />
+      </pattern>
+    </defs>
+    <rect width="660" height="660" fill="url(#unseen)" data-kind="unknown" />
+    <g transform="translate(0 660) scale(3.3 -3.3)" shape-rendering="crispEdges">
+      <path d="M57 10h43v1h-43ZM140 10h32v1h-32ZM56 11h44v1h-44ZM140 11h33v1h-33ZM55 12h45v1h-45ZM140 12h34v1h-34ZM54 13h46v1h-46ZM140 13h35v1h-35ZM53 14h47v1h-47ZM140 14h36v1h-36ZM53 15h47v1h-47ZM140 15h36v1h-36ZM52 16h48v1h-48ZM140 16h37v1h-37ZM51 17h49v1h-49ZM140 17h38v1h-38ZM51 18h49v1h-49ZM140 18h38v1h-38ZM50 19h50v1h-50ZM140 19h39v1h-39ZM50 20h129v1h-129ZM50 21h129v1h-129ZM50 22h130v1h-130ZM50 23h130v1h-130ZM50 24h130v1h-130ZM50 25h130v1h-130ZM50 26h130v1h-130ZM50 27h130v1h-130ZM50 28h130v1h-130ZM50 29h130v1h-130ZM50 30h130v1h-130ZM50 31h130v1h-130ZM50 32h130v1h-130ZM50 33h130v1h-130ZM50 34h130v1h-130ZM50 35h130v1h-130ZM50 36h130v1h-130ZM50 37h130v1h-130ZM50 38h130v1h-130ZM50 39h130v1h-130ZM50 40h50v1h-50ZM140 40h40v1h-40ZM50 41h50v1h-50ZM140 41h40v1h-40ZM50 42h50v1h-50ZM140 42h40v1h-40ZM50 43h50v1h-50ZM140 43h40v1h-40ZM50 44h50v1h-50ZM140 44h40v1h-40ZM50 45h50v1h-50ZM140 45h40v1h-40ZM50 46h50v1h-50ZM140 46h40v1h-40ZM50 47h50v1h-50ZM140 47h40v1h-40ZM50 48h50v1h-50ZM140 48h40v1h-40ZM50 49h50v1h-50ZM140 49h40v1h-40ZM150 50h20v1h-20ZM150 51h20v1h-20ZM150 52h20v1h-20ZM150 53h20v1h-20ZM150 54h20v1h-20ZM150 55h20v1h-20ZM150 56h20v1h-20ZM150 57h20v1h-20ZM150 58h20v1h-20ZM150 59h20v1h-20ZM150 60h20v1h-20ZM150 61h20v1h-20ZM150 62h20v1h-20ZM150 63h20v1h-20ZM150 64h20v1h-20ZM150 65h20v1h-20ZM150 66h20v1h-20ZM150 67h20v1h-20ZM150 68h20v1h-20ZM150 69h20v1h-20ZM150 70h20v1h-20ZM150 71h20v1h-20ZM150 72h20v1h-20ZM150 73h20v1h-20ZM150 74h20v1h-20ZM150 75h20v1h-20ZM150 76h20v1h-20ZM150 77h20v1h-20ZM150 78h20v1h-20ZM150 79h20v1h-20ZM150 80h20v1h-20ZM150 81h20v1h-20ZM150 82h20v1h-20ZM150 83h20v1h-20ZM150 84h20v1h-20ZM150 85h20v1h-20ZM150 86h20v1h-20ZM150 87h20v1h-20ZM150 88h20v1h-20ZM150 89h20v1h-20ZM150 90h20v1h-20ZM150 91h20v1h-20ZM150 92h20v1h-20ZM150 93h20v1h-20ZM150 94h20v1h-20ZM150 95h20v1h-20ZM150 96h20v1h-20ZM150 97h20v1h-20ZM150 98h20v1h-20ZM150 99h20v1h-20ZM150 100h20v1h-20ZM150 101h20v1h-20ZM150 102h20v1h-20ZM150 103h20v1h-20ZM150 104h20v1h-20ZM150 105h20v1h-20ZM150 106h20v1h-20ZM150 107h20v1h-20ZM150 108h20v1h-20ZM150 109h20v1h-20ZM150 110h20v1h-20ZM150 111h20v1h-20ZM150 112h20v1h-20ZM150 113h20v1h-20ZM150 114h20v1h-20ZM150 115h20v1h-20ZM150 116h20v1h-20ZM150 117h20v1h-20ZM150 118h20v1h-20ZM150 119h20v1h-20ZM150 120h20v1h-20ZM150 121h20v1h-20ZM150 122h20v1h-20ZM150 123h20v1h-20ZM150 124h20v1h-20ZM150 125h20v1h-20ZM150 126h20v1h-20ZM150 127h20v1h-20ZM150 128h20v1h-20ZM150 129h20v1h-20ZM150 130h20v1h-20ZM150 131h20v1h-20ZM150 132h20v1h-20ZM150 133h20v1h-20ZM150 134h20v1h-20ZM150 135h20v1h-20ZM150 136h20v1h-20ZM150 137h20v1h-20ZM150 138h20v1h-20ZM150 139h20v1h-20ZM150 140h20v1h-20ZM150 141h20v1h-20ZM150 142h20v1h-20ZM150 143h20v1h-20ZM150 144h20v1h-20ZM150 145h20v1h-20ZM150 146h20v1h-20ZM150 147h20v1h-20ZM150 148h20v1h-20ZM150 149h20v1h-20ZM150 150h20v1h-20ZM150 151h20v1h-20ZM150 152h20v1h-20ZM150 153h20v1h-20ZM150 154h20v1h-20ZM150 155h20v1h-20ZM150 156h20v1h-20ZM150 157h20v1h-20ZM150 158h20v1h-20ZM150 159h20v1h-20ZM140 160h40v1h-40ZM140 161h40v1h-40ZM140 162h40v1h-40ZM140 163h40v1h-40ZM140 164h40v1h-40ZM140 165h40v1h-40ZM140 166h40v1h-40ZM140 167h40v1h-40ZM140 168h40v1h-40ZM140 169h40v1h-40ZM140 170h40v1h-40ZM140 171h40v1h-40ZM140 172h40v1h-40ZM140 173h40v1h-40ZM140 174h40v1h-40ZM140 175h40v1h-40ZM140 176h40v1h-40ZM140 177h40v1h-40ZM140 178h40v1h-40ZM140 179h40v1h-40ZM140 180h40v1h-40ZM140 181h40v1h-40ZM140 182h40v1h-40ZM140 183h40v1h-40ZM140 184h40v1h-40ZM140 185h40v1h-40ZM140 186h40v1h-40ZM140 187h40v1h-40ZM140 188h40v1h-40ZM140 189h40v1h-40Z" fill="#d1eedc" data-kind="free" />
+      <path d="M71 50h8v1h-8ZM71 51h8v1h-8ZM71 52h8v1h-8ZM71 53h8v1h-8ZM71 54h8v1h-8ZM71 55h8v1h-8ZM71 56h8v1h-8ZM71 57h8v1h-8ZM71 58h8v1h-8ZM71 59h8v1h-8ZM71 60h8v1h-8ZM71 61h8v1h-8ZM71 62h8v1h-8ZM71 63h8v1h-8ZM71 64h8v1h-8ZM71 65h8v1h-8ZM71 66h8v1h-8ZM71 67h8v1h-8ZM71 68h8v1h-8ZM71 69h8v1h-8ZM71 70h8v1h-8ZM71 71h8v1h-8ZM71 72h8v1h-8ZM71 73h8v1h-8ZM71 74h8v1h-8ZM71 75h8v1h-8ZM71 76h8v1h-8ZM71 77h8v1h-8ZM71 78h8v1h-8ZM71 79h8v1h-8ZM71 80h8v1h-8ZM71 81h8v1h-8ZM71 82h8v1h-8ZM71 83h8v1h-8ZM71 84h8v1h-8ZM71 85h8v1h-8ZM71 86h8v1h-8ZM71 87h8v1h-8ZM71 88h8v1h-8ZM71 89h8v1h-8ZM71 90h8v1h-8ZM71 91h8v1h-8ZM71 92h8v1h-8ZM71 93h8v1h-8ZM71 94h8v1h-8ZM71 95h8v1h-8ZM71 96h8v1h-8ZM71 97h8v1h-8ZM71 98h8v1h-8ZM71 99h8v1h-8ZM71 100h8v1h-8ZM71 101h8v1h-8ZM71 102h8v1h-8ZM71 103h8v1h-8ZM71 104h8v1h-8ZM71 105h8v1h-8ZM71 106h8v1h-8ZM71 107h8v1h-8ZM71 108h8v1h-8ZM71 109h8v1h-8ZM71 110h8v1h-8ZM71 111h8v1h-8ZM71 112h8v1h-8ZM71 113h8v1h-8ZM71 114h8v1h-8ZM71 115h8v1h-8ZM71 116h8v1h-8ZM71 117h8v1h-8ZM71 118h8v1h-8ZM71 119h8v1h-8ZM71 120h8v1h-8ZM71 121h8v1h-8ZM71 122h8v1h-8ZM71 123h8v1h-8ZM71 124h8v1h-8ZM71 125h8v1h-8ZM71 126h8v1h-8ZM71 127h8v1h-8ZM71 128h8v1h-8ZM71 129h8v1h-8ZM71 130h8v1h-8ZM71 131h8v1h-8ZM71 132h8v1h-8ZM71 133h8v1h-8ZM71 134h8v1h-8ZM71 135h8v1h-8ZM71 136h8v1h-8ZM71 137h8v1h-8ZM71 138h8v1h-8ZM71 139h8v1h-8ZM71 140h8v1h-8ZM71 141h8v1h-8ZM71 142h8v1h-8ZM71 143h8v1h-8ZM71 144h8v1h-8ZM71 145h8v1h-8ZM71 146h8v1h-8ZM71 147h8v1h-8ZM71 148h8v1h-8ZM71 149h8v1h-8ZM71 150h8v1h-8ZM71 151h8v1h-8ZM71 152h8v1h-8ZM71 153h8v1h-8ZM71 154h8v1h-8ZM71 155h8v1h-8ZM71 156h8v1h-8ZM71 157h8v1h-8ZM71 158h8v1h-8ZM71 159h8v1h-8ZM71 160h8v1h-8ZM71 161h8v1h-8ZM71 162h8v1h-8ZM71 163h8v1h-8ZM71 164h8v1h-8ZM71 165h8v1h-8ZM71 166h8v1h-8ZM71 167h8v1h-8ZM71 168h8v1h-8ZM71 169h8v1h-8Z" fill="#fefefe" data-kind="valley" />
+      <path d="M58 9h42v1h-42ZM140 9h31v1h-31ZM100 15h1v1h-1ZM100 16h1v1h-1ZM139 16h1v1h-1ZM100 17h1v1h-1ZM139 17h1v1h-1ZM100 18h1v1h-1ZM139 18h1v1h-1ZM100 19h40v1h-40ZM49 22h1v1h-1ZM49 23h1v1h-1ZM49 24h1v1h-1ZM49 25h1v1h-1ZM180 25h1v1h-1ZM49 26h1v1h-1ZM180 26h1v1h-1ZM49 27h1v1h-1ZM180 27h1v1h-1ZM49 28h1v1h-1ZM180 28h1v1h-1ZM49 29h1v1h-1ZM180 29h1v1h-1ZM49 30h1v1h-1ZM180 30h1v1h-1ZM49 31h1v1h-1ZM180 31h1v1h-1ZM49 32h1v1h-1ZM180 32h1v1h-1ZM49 33h1v1h-1ZM180 33h1v1h-1ZM49 34h1v1h-1ZM180 34h1v1h-1ZM49 35h1v1h-1ZM180 35h1v1h-1ZM49 36h1v1h-1ZM180 36h1v1h-1ZM49 37h1v1h-1ZM180 37h1v1h-1ZM49 38h1v1h-1ZM180 38h1v1h-1ZM49 39h1v1h-1ZM180 39h1v1h-1ZM49 40h1v1h-1ZM100 40h40v1h-40ZM180 40h1v1h-1ZM49 41h1v1h-1ZM100 41h1v1h-1ZM139 41h1v1h-1ZM180 41h1v1h-1ZM49 42h1v1h-1ZM100 42h1v1h-1ZM139 42h1v1h-1ZM180 42h1v1h-1ZM49 43h1v1h-1ZM100 43h1v1h-1ZM139 43h1v1h-1ZM180 43h1v1h-1ZM49 44h1v1h-1ZM100 44h1v1h-1ZM139 44h1v1h-1ZM180 44h1v1h-1ZM49 45h1v1h-1ZM100 45h1v1h-1ZM139 45h1v1h-1ZM180 45h1v1h-1ZM49 46h1v1h-1ZM100 46h1v1h-1ZM139 46h1v1h-1ZM180 46h1v1h-1ZM49 47h1v1h-1ZM100 47h1v1h-1ZM139 47h1v1h-1ZM180 47h1v1h-1ZM49 48h1v1h-1ZM139 48h1v1h-1ZM180 48h1v1h-1ZM139 49h1v1h-1ZM180 49h1v1h-1ZM57 50h14v1h-14ZM79 50h21v1h-21ZM140 50h10v1h-10ZM170 50h2v1h-2ZM70 51h1v1h-1ZM79 51h1v1h-1ZM149 51h1v1h-1ZM170 51h1v1h-1ZM70 52h1v1h-1ZM79 52h1v1h-1ZM149 52h1v1h-1ZM170 52h1v1h-1ZM70 53h1v1h-1ZM79 53h1v1h-1ZM149 53h1v1h-1ZM170 53h1v1h-1ZM79 54h1v1h-1ZM149 54h1v1h-1ZM170 54h1v1h-1ZM170 55h1v1h-1ZM79 56h1v1h-1ZM149 56h1v1h-1ZM170 56h1v1h-1ZM70 57h1v1h-1ZM79 57h1v1h-1ZM149 57h1v1h-1ZM170 57h1v1h-1ZM70 58h1v1h-1ZM79 58h1v1h-1ZM149 58h1v1h-1ZM170 58h1v1h-1ZM70 59h1v1h-1ZM79 59h1v1h-1ZM149 59h1v1h-1ZM170 59h1v1h-1ZM70 60h1v1h-1ZM79 60h1v1h-1ZM149 60h1v1h-1ZM170 60h1v1h-1ZM70 61h1v1h-1ZM79 61h1v1h-1ZM149 61h1v1h-1ZM170 61h1v1h-1ZM70 62h1v1h-1ZM79 62h1v1h-1ZM149 62h1v1h-1ZM170 62h1v1h-1ZM70 63h1v1h-1ZM79 63h1v1h-1ZM149 63h1v1h-1ZM170 63h1v1h-1ZM79 64h1v1h-1ZM149 64h1v1h-1ZM170 64h1v1h-1ZM170 65h1v1h-1ZM79 66h1v1h-1ZM149 66h1v1h-1ZM170 66h1v1h-1ZM70 67h1v1h-1ZM79 67h1v1h-1ZM149 67h1v1h-1ZM170 67h1v1h-1ZM70 68h1v1h-1ZM79 68h1v1h-1ZM149 68h1v1h-1ZM170 68h1v1h-1ZM70 69h1v1h-1ZM79 69h1v1h-1ZM149 69h1v1h-1ZM170 69h1v1h-1ZM70 70h1v1h-1ZM79 70h1v1h-1ZM149 70h1v1h-1ZM170 70h1v1h-1ZM70 71h1v1h-1ZM79 71h1v1h-1ZM149 71h1v1h-1ZM170 71h1v1h-1ZM70 72h1v1h-1ZM79 72h1v1h-1ZM149 72h1v1h-1ZM170 72h1v1h-1ZM70 73h1v1h-1ZM79 73h1v1h-1ZM149 73h1v1h-1ZM170 73h1v1h-1ZM79 74h1v1h-1ZM149 74h1v1h-1ZM170 74h1v1h-1ZM170 75h1v1h-1ZM79 76h1v1h-1ZM149 76h1v1h-1ZM170 76h1v1h-1ZM70 77h1v1h-1ZM79 77h1v1h-1ZM149 77h1v1h-1ZM170 77h1v1h-1ZM70 78h1v1h-1ZM79 78h1v1h-1ZM149 78h1v1h-1ZM170 78h1v1h-1ZM70 79h1v1h-1ZM79 79h1v1h-1ZM149 79h1v1h-1ZM170 79h1v1h-1ZM70 80h1v1h-1ZM79 80h1v1h-1ZM149 80h1v1h-1ZM170 80h1v1h-1ZM70 81h1v1h-1ZM79 81h1v1h-1ZM149 81h1v1h-1ZM170 81h1v1h-1ZM70 82h1v1h-1ZM79 82h1v1h-1ZM149 82h1v1h-1ZM170 82h1v1h-1ZM70 83h1v1h-1ZM79 83h1v1h-1ZM149 83h1v1h-1ZM170 83h1v1h-1ZM79 84h1v1h-1ZM149 84h1v1h-1ZM170 84h1v1h-1ZM170 85h1v1h-1ZM79 86h1v1h-1ZM149 86h1v1h-1ZM170 86h1v1h-1ZM70 87h1v1h-1ZM79 87h1v1h-1ZM149 87h1v1h-1ZM170 87h1v1h-1ZM70 88h1v1h-1ZM79 88h1v1h-1ZM149 88h1v1h-1ZM170 88h1v1h-1ZM70 89h1v1h-1ZM79 89h1v1h-1ZM149 89h1v1h-1ZM170 89h1v1h-1ZM70 90h1v1h-1ZM79 90h1v1h-1ZM149 90h1v1h-1ZM170 90h1v1h-1ZM70 91h1v1h-1ZM79 91h1v1h-1ZM149 91h1v1h-1ZM170 91h1v1h-1ZM70 92h1v1h-1ZM79 92h1v1h-1ZM149 92h1v1h-1ZM170 92h1v1h-1ZM70 93h1v1h-1ZM79 93h1v1h-1ZM149 93h1v1h-1ZM170 93h1v1h-1ZM79 94h1v1h-1ZM149 94h1v1h-1ZM170 94h1v1h-1ZM170 95h1v1h-1ZM79 96h1v1h-1ZM149 96h1v1h-1ZM170 96h1v1h-1ZM70 97h1v1h-1ZM79 97h1v1h-1ZM149 97h1v1h-1ZM170 97h1v1h-1ZM70 98h1v1h-1ZM79 98h1v1h-1ZM149 98h1v1h-1ZM170 98h1v1h-1ZM70 99h1v1h-1ZM79 99h1v1h-1ZM149 99h1v1h-1ZM170 99h1v1h-1ZM70 100h1v1h-1ZM79 100h1v1h-1ZM149 100h1v1h-1ZM170 100h1v1h-1ZM70 101h1v1h-1ZM79 101h1v1h-1ZM149 101h1v1h-1ZM170 101h1v1h-1ZM70 102h1v1h-1ZM79 102h1v1h-1ZM149 102h1v1h-1ZM170 102h1v1h-1ZM70 103h1v1h-1ZM79 103h1v1h-1ZM149 103h1v1h-1ZM170 103h1v1h-1ZM79 104h1v1h-1ZM149 104h1v1h-1ZM170 104h1v1h-1ZM170 105h1v1h-1ZM79 106h1v1h-1ZM149 106h1v1h-1ZM170 106h1v1h-1ZM70 107h1v1h-1ZM79 107h1v1h-1ZM149 107h1v1h-1ZM170 107h1v1h-1ZM70 108h1v1h-1ZM79 108h1v1h-1ZM149 108h1v1h-1ZM170 108h1v1h-1ZM70 109h1v1h-1ZM79 109h1v1h-1ZM149 109h1v1h-1ZM170 109h1v1h-1ZM70 110h1v1h-1ZM79 110h1v1h-1ZM149 110h1v1h-1ZM170 110h1v1h-1ZM70 111h1v1h-1ZM79 111h1v1h-1ZM149 111h1v1h-1ZM170 111h1v1h-1ZM70 112h1v1h-1ZM79 112h1v1h-1ZM149 112h1v1h-1ZM170 112h1v1h-1ZM70 113h1v1h-1ZM79 113h1v1h-1ZM149 113h1v1h-1ZM170 113h1v1h-1ZM79 114h1v1h-1ZM149 114h1v1h-1ZM170 114h1v1h-1ZM170 115h1v1h-1ZM79 116h1v1h-1ZM149 116h1v1h-1ZM170 116h1v1h-1ZM70 117h1v1h-1ZM79 117h1v1h-1ZM149 117h1v1h-1ZM170 117h1v1h-1ZM70 118h1v1h-1ZM79 118h1v1h-1ZM149 118h1v1h-1ZM170 118h1v1h-1ZM70 119h1v1h-1ZM79 119h1v1h-1ZM149 119h1v1h-1ZM170 119h1v1h-1ZM70 120h1v1h-1ZM79 120h1v1h-1ZM149 120h1v1h-1ZM170 120h1v1h-1ZM70 121h1v1h-1ZM79 121h1v1h-1ZM149 121h1v1h-1ZM170 121h1v1h-1ZM70 122h1v1h-1ZM79 122h1v1h-1ZM149 122h1v1h-1ZM170 122h1v1h-1ZM70 123h1v1h-1ZM79 123h1v1h-1ZM149 123h1v1h-1ZM170 123h1v1h-1ZM79 124h1v1h-1ZM149 124h1v1h-1ZM170 124h1v1h-1ZM170 125h1v1h-1ZM79 126h1v1h-1ZM149 126h1v1h-1ZM170 126h1v1h-1ZM70 127h1v1h-1ZM79 127h1v1h-1ZM149 127h1v1h-1ZM170 127h1v1h-1ZM70 128h1v1h-1ZM79 128h1v1h-1ZM149 128h1v1h-1ZM170 128h1v1h-1ZM70 129h1v1h-1ZM79 129h1v1h-1ZM149 129h1v1h-1ZM170 129h1v1h-1ZM70 130h1v1h-1ZM79 130h1v1h-1ZM149 130h1v1h-1ZM170 130h1v1h-1ZM70 131h1v1h-1ZM79 131h1v1h-1ZM149 131h1v1h-1ZM170 131h1v1h-1ZM70 132h1v1h-1ZM79 132h1v1h-1ZM149 132h1v1h-1ZM170 132h1v1h-1ZM70 133h1v1h-1ZM79 133h1v1h-1ZM149 133h1v1h-1ZM170 133h1v1h-1ZM79 134h1v1h-1ZM149 134h1v1h-1ZM170 134h1v1h-1ZM170 135h1v1h-1ZM79 136h1v1h-1ZM149 136h1v1h-1ZM170 136h1v1h-1ZM70 137h1v1h-1ZM79 137h1v1h-1ZM149 137h1v1h-1ZM170 137h1v1h-1ZM70 138h1v1h-1ZM79 138h1v1h-1ZM149 138h1v1h-1ZM170 138h1v1h-1ZM70 139h1v1h-1ZM79 139h1v1h-1ZM149 139h1v1h-1ZM170 139h1v1h-1ZM70 140h1v1h-1ZM79 140h1v1h-1ZM149 140h1v1h-1ZM170 140h1v1h-1ZM70 141h1v1h-1ZM79 141h1v1h-1ZM149 141h1v1h-1ZM170 141h1v1h-1ZM70 142h1v1h-1ZM79 142h1v1h-1ZM149 142h1v1h-1ZM170 142h1v1h-1ZM70 143h1v1h-1ZM79 143h1v1h-1ZM149 143h1v1h-1ZM170 143h1v1h-1ZM79 144h1v1h-1ZM149 144h1v1h-1ZM170 144h1v1h-1ZM170 145h1v1h-1ZM79 146h1v1h-1ZM149 146h1v1h-1ZM170 146h1v1h-1ZM70 147h1v1h-1ZM79 147h1v1h-1ZM149 147h1v1h-1ZM170 147h1v1h-1ZM70 148h1v1h-1ZM79 148h1v1h-1ZM149 148h1v1h-1ZM170 148h1v1h-1ZM70 149h1v1h-1ZM79 149h1v1h-1ZM149 149h1v1h-1ZM170 149h1v1h-1ZM70 150h1v1h-1ZM79 150h1v1h-1ZM149 150h1v1h-1ZM170 150h1v1h-1ZM70 151h1v1h-1ZM79 151h1v1h-1ZM149 151h1v1h-1ZM170 151h1v1h-1ZM70 152h1v1h-1ZM79 152h1v1h-1ZM149 152h1v1h-1ZM170 152h1v1h-1ZM70 153h1v1h-1ZM79 153h1v1h-1ZM149 153h1v1h-1ZM170 153h1v1h-1ZM79 154h1v1h-1ZM149 154h1v1h-1ZM170 154h1v1h-1ZM170 155h1v1h-1ZM149 156h1v1h-1ZM170 156h1v1h-1ZM149 157h1v1h-1ZM170 157h1v1h-1ZM149 158h1v1h-1ZM170 158h1v1h-1ZM144 159h6v1h-6ZM170 159h10v1h-10ZM139 160h1v1h-1ZM180 160h1v1h-1ZM139 161h1v1h-1ZM180 161h1v1h-1ZM139 162h1v1h-1ZM180 162h1v1h-1ZM139 163h1v1h-1ZM180 163h1v1h-1ZM139 164h1v1h-1ZM180 164h1v1h-1ZM139 165h1v1h-1ZM180 165h1v1h-1ZM139 166h1v1h-1ZM180 166h1v1h-1ZM139 167h1v1h-1ZM180 167h1v1h-1ZM139 168h1v1h-1ZM180 168h1v1h-1ZM139 169h1v1h-1ZM180 169h1v1h-1ZM71 170h8v1h-8ZM139 170h1v1h-1ZM180 170h1v1h-1ZM139 171h1v1h-1ZM180 171h1v1h-1ZM139 172h1v1h-1ZM180 172h1v1h-1ZM139 173h1v1h-1ZM180 173h1v1h-1ZM139 174h1v1h-1ZM180 174h1v1h-1ZM139 175h1v1h-1ZM180 175h1v1h-1ZM139 176h1v1h-1ZM180 176h1v1h-1ZM139 177h1v1h-1ZM180 177h1v1h-1ZM139 178h1v1h-1ZM180 178h1v1h-1ZM139 179h1v1h-1ZM180 179h1v1h-1ZM139 180h1v1h-1ZM180 180h1v1h-1ZM139 181h1v1h-1ZM180 181h1v1h-1ZM139 182h1v1h-1ZM180 182h1v1h-1ZM139 183h1v1h-1ZM180 183h1v1h-1ZM139 184h1v1h-1ZM180 184h1v1h-1ZM139 185h1v1h-1ZM180 185h1v1h-1ZM139 186h1v1h-1ZM180 186h1v1h-1ZM139 187h1v1h-1ZM180 187h1v1h-1ZM139 188h1v1h-1ZM180 188h1v1h-1ZM180 189h1v1h-1ZM140 190h40v1h-40Z" fill="#60758a" data-kind="wall" />
+    </g>
+    <path d="M0.0 0V660M0 660.0H660" fill="none" stroke="#93a8bd" stroke-width="0.7" stroke-opacity="0.4" />
+    <text x="0.0" y="686" fill="#456177" font-size="15" font-weight="500" text-anchor="middle">0</text>
+    <text x="-13" y="665.0" fill="#456177" font-size="15" font-weight="500" text-anchor="end">0</text>
+    <path d="M82.5 0V660M0 577.5H660" fill="none" stroke="#93a8bd" stroke-width="0.7" stroke-opacity="0.4" />
+    <text x="82.5" y="686" fill="#456177" font-size="15" font-weight="500" text-anchor="middle">5</text>
+    <text x="-13" y="582.5" fill="#456177" font-size="15" font-weight="500" text-anchor="end">5</text>
+    <path d="M165.0 0V660M0 495.0H660" fill="none" stroke="#93a8bd" stroke-width="0.7" stroke-opacity="0.4" />
+    <text x="165.0" y="686" fill="#456177" font-size="15" font-weight="500" text-anchor="middle">10</text>
+    <text x="-13" y="500.0" fill="#456177" font-size="15" font-weight="500" text-anchor="end">10</text>
+    <path d="M247.5 0V660M0 412.5H660" fill="none" stroke="#93a8bd" stroke-width="0.7" stroke-opacity="0.4" />
+    <text x="247.5" y="686" fill="#456177" font-size="15" font-weight="500" text-anchor="middle">15</text>
+    <text x="-13" y="417.5" fill="#456177" font-size="15" font-weight="500" text-anchor="end">15</text>
+    <path d="M330.0 0V660M0 330.0H660" fill="none" stroke="#93a8bd" stroke-width="0.7" stroke-opacity="0.4" />
+    <text x="330.0" y="686" fill="#456177" font-size="15" font-weight="500" text-anchor="middle">20</text>
+    <text x="-13" y="335.0" fill="#456177" font-size="15" font-weight="500" text-anchor="end">20</text>
+    <path d="M412.5 0V660M0 247.5H660" fill="none" stroke="#93a8bd" stroke-width="0.7" stroke-opacity="0.4" />
+    <text x="412.5" y="686" fill="#456177" font-size="15" font-weight="500" text-anchor="middle">25</text>
+    <text x="-13" y="252.5" fill="#456177" font-size="15" font-weight="500" text-anchor="end">25</text>
+    <path d="M495.0 0V660M0 165.0H660" fill="none" stroke="#93a8bd" stroke-width="0.7" stroke-opacity="0.4" />
+    <text x="495.0" y="686" fill="#456177" font-size="15" font-weight="500" text-anchor="middle">30</text>
+    <text x="-13" y="170.0" fill="#456177" font-size="15" font-weight="500" text-anchor="end">30</text>
+    <path d="M577.5 0V660M0 82.5H660" fill="none" stroke="#93a8bd" stroke-width="0.7" stroke-opacity="0.4" />
+    <text x="577.5" y="686" fill="#456177" font-size="15" font-weight="500" text-anchor="middle">35</text>
+    <text x="-13" y="87.5" fill="#456177" font-size="15" font-weight="500" text-anchor="end">35</text>
+    <path d="M660.0 0V660M0 0.0H660" fill="none" stroke="#93a8bd" stroke-width="0.7" stroke-opacity="0.4" />
+    <text x="660.0" y="686" fill="#456177" font-size="15" font-weight="500" text-anchor="middle">40</text>
+    <text x="-13" y="5.0" fill="#456177" font-size="15" font-weight="500" text-anchor="end">40</text>
+    <rect width="660" height="660" fill="none" stroke="#c9d7df" />
+    <text x="-12" y="-15" fill="#456177" font-size="15" font-weight="500" text-anchor="end">y (m)</text>
+    <text x="682" y="686" fill="#456177" font-size="15" font-weight="400" text-anchor="start">x (m)</text>
+    <g data-step="0" data-action="forward" data-phase="forced" transform="translate(-4.00 -0.00)">
+      <path d="M245.85 559.35L 245.85 526.35" fill="none" stroke="#285fb0" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#285fb0" data-arrow="displacement" transform="translate(245.85 542.85) rotate(-90.00)" />
+    </g>
+    <g data-step="1" data-action="forward" data-phase="forced" transform="translate(-4.00 -0.00)">
+      <path d="M245.85 526.35L 245.85 493.35" fill="none" stroke="#285fb0" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#285fb0" data-arrow="displacement" transform="translate(245.85 509.85) rotate(-90.00)" />
+    </g>
+    <g data-step="2" data-action="forward" data-phase="forced" transform="translate(-4.00 -0.00)">
+      <path d="M245.85 493.35L 245.85 460.35" fill="none" stroke="#285fb0" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#285fb0" data-arrow="displacement" transform="translate(245.85 476.85) rotate(-90.00)" />
+    </g>
+    <g data-step="3" data-action="forward" data-phase="forced" transform="translate(-4.00 -0.00)">
+      <path d="M245.85 460.35L 245.85 427.35" fill="none" stroke="#285fb0" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#285fb0" data-arrow="displacement" transform="translate(245.85 443.85) rotate(-90.00)" />
+    </g>
+    <g data-step="4" data-action="forward" data-phase="forced" transform="translate(-4.00 -0.00)">
+      <path d="M245.85 427.35L 245.85 394.35" fill="none" stroke="#285fb0" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#285fb0" data-arrow="displacement" transform="translate(245.85 410.85) rotate(-90.00)" />
+    </g>
+    <g data-step="5" data-action="forward" data-phase="forced" transform="translate(-4.00 -0.00)">
+      <path d="M245.85 394.35L 245.85 361.35" fill="none" stroke="#285fb0" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#285fb0" data-arrow="displacement" transform="translate(245.85 377.85) rotate(-90.00)" />
+    </g>
+    <g data-step="6" data-action="forward" data-phase="forced" transform="translate(-4.00 -0.00)">
+      <path d="M245.85 361.35L 245.85 328.35" fill="none" stroke="#285fb0" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#285fb0" data-arrow="displacement" transform="translate(245.85 344.85) rotate(-90.00)" />
+    </g>
+    <g data-step="7" data-action="forward" data-phase="forced" transform="translate(-4.00 -0.00)">
+      <path d="M245.85 328.35L 245.85 295.35" fill="none" stroke="#285fb0" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#285fb0" data-arrow="displacement" transform="translate(245.85 311.85) rotate(-90.00)" />
+    </g>
+    <g data-step="8" data-action="forward" data-phase="forced" transform="translate(-4.00 -0.00)">
+      <path d="M245.85 295.35L 245.85 262.35" fill="none" stroke="#285fb0" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#285fb0" data-arrow="displacement" transform="translate(245.85 278.85) rotate(-90.00)" />
+    </g>
+    <g data-step="9" data-action="forward" data-phase="forced" transform="translate(-4.00 -0.00)">
+      <path d="M245.85 262.35L 245.85 229.35" fill="none" stroke="#285fb0" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#285fb0" data-arrow="displacement" transform="translate(245.85 245.85) rotate(-90.00)" />
+    </g>
+    <g data-step="10" data-action="forward" data-phase="forward" transform="translate(-4.00 -0.00)">
+      <path d="M245.85 229.35L 245.85 196.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(245.85 212.85) rotate(-90.00)" />
+    </g>
+    <g data-step="11" data-action="forward" data-phase="forward" transform="translate(-4.00 -0.00)">
+      <path d="M245.85 196.35L 245.85 163.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(245.85 179.85) rotate(-90.00)" />
+    </g>
+    <g data-step="12" data-action="reverse" data-phase="reverse" transform="translate(4.00 -0.00)">
+      <path d="M245.85 163.35L 245.85 196.35" fill="none" stroke="#c54c13" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#c54c13" data-arrow="displacement" transform="translate(245.85 179.85) rotate(90.00)" />
+    </g>
+    <g data-step="13" data-action="reverse" data-phase="reverse" transform="translate(4.00 -0.00)">
+      <path d="M245.85 196.35L 245.85 229.35" fill="none" stroke="#c54c13" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#c54c13" data-arrow="displacement" transform="translate(245.85 212.85) rotate(90.00)" />
+    </g>
+    <g data-step="14" data-action="reverse" data-phase="reverse" transform="translate(4.00 -0.00)">
+      <path d="M245.85 229.35L 245.85 262.35" fill="none" stroke="#c54c13" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#c54c13" data-arrow="displacement" transform="translate(245.85 245.85) rotate(90.00)" />
+    </g>
+    <g data-step="15" data-action="reverse" data-phase="reverse" transform="translate(4.00 -0.00)">
+      <path d="M245.85 262.35L 245.85 295.35" fill="none" stroke="#c54c13" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#c54c13" data-arrow="displacement" transform="translate(245.85 278.85) rotate(90.00)" />
+    </g>
+    <g data-step="16" data-action="reverse" data-phase="reverse" transform="translate(4.00 -0.00)">
+      <path d="M245.85 295.35L 245.85 328.35" fill="none" stroke="#c54c13" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#c54c13" data-arrow="displacement" transform="translate(245.85 311.85) rotate(90.00)" />
+    </g>
+    <g data-step="17" data-action="reverse" data-phase="reverse" transform="translate(4.00 -0.00)">
+      <path d="M245.85 328.35L 245.85 361.35" fill="none" stroke="#c54c13" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#c54c13" data-arrow="displacement" transform="translate(245.85 344.85) rotate(90.00)" />
+    </g>
+    <g data-step="18" data-action="reverse" data-phase="reverse" transform="translate(4.00 -0.00)">
+      <path d="M245.85 361.35L 245.85 394.35" fill="none" stroke="#c54c13" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#c54c13" data-arrow="displacement" transform="translate(245.85 377.85) rotate(90.00)" />
+    </g>
+    <g data-step="19" data-action="reverse" data-phase="reverse" transform="translate(4.00 -0.00)">
+      <path d="M245.85 394.35L 245.85 427.35" fill="none" stroke="#c54c13" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#c54c13" data-arrow="displacement" transform="translate(245.85 410.85) rotate(90.00)" />
+    </g>
+    <g data-step="20" data-action="reverse" data-phase="reverse" transform="translate(4.00 -0.00)">
+      <path d="M245.85 427.35L 245.85 460.35" fill="none" stroke="#c54c13" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#c54c13" data-arrow="displacement" transform="translate(245.85 443.85) rotate(90.00)" />
+    </g>
+    <g data-step="21" data-action="reverse" data-phase="reverse" transform="translate(4.00 -0.00)">
+      <path d="M245.85 460.35L 245.85 493.35" fill="none" stroke="#c54c13" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#c54c13" data-arrow="displacement" transform="translate(245.85 476.85) rotate(90.00)" />
+    </g>
+    <g data-step="22" data-action="reverse" data-phase="reverse" transform="translate(4.00 -0.00)">
+      <path d="M245.85 493.35L 245.85 526.35" fill="none" stroke="#c54c13" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#c54c13" data-arrow="displacement" transform="translate(245.85 509.85) rotate(90.00)" />
+    </g>
+    <g data-step="23" data-action="reverse" data-phase="reverse" transform="translate(4.00 -0.00)">
+      <path d="M245.85 526.35L 245.85 559.35" fill="none" stroke="#c54c13" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#c54c13" data-arrow="displacement" transform="translate(245.85 542.85) rotate(90.00)" />
+    </g>
+    <g data-step="24" data-action="pivot" data-phase="pivot">
+      <path d="M245.85 542.35A17.0000 17.0000 0 0 1 257.87 547.33" fill="none" stroke="#7735bd" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <g data-step="25" data-action="pivot" data-phase="pivot">
+      <path d="M257.87 547.33A17.0000 17.0000 0 0 1 262.85 559.35" fill="none" stroke="#7735bd" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <g data-step="26" data-action="forward" data-phase="forward">
+      <path d="M245.85 559.35L 278.85 559.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(262.35 559.35) rotate(0.00)" />
+    </g>
+    <g data-step="27" data-action="forward" data-phase="forward">
+      <path d="M278.85 559.35L 311.85 559.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(295.35 559.35) rotate(0.00)" />
+    </g>
+    <g data-step="28" data-action="forward" data-phase="forward">
+      <path d="M311.85 559.35L 344.85 559.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(328.35 559.35) rotate(0.00)" />
+    </g>
+    <g data-step="29" data-action="forward" data-phase="forward">
+      <path d="M344.85 559.35L 377.85 559.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(361.35 559.35) rotate(0.00)" />
+    </g>
+    <g data-step="30" data-action="forward" data-phase="forward">
+      <path d="M377.85 559.35L 410.85 559.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(394.35 559.35) rotate(0.00)" />
+    </g>
+    <g data-step="31" data-action="forward" data-phase="forward">
+      <path d="M410.85 559.35L 443.85 559.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(427.35 559.35) rotate(0.00)" />
+    </g>
+    <g data-step="32" data-action="forward" data-phase="forward">
+      <path d="M443.85 559.35L 476.85 559.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(460.35 559.35) rotate(0.00)" />
+    </g>
+    <g data-step="33" data-action="forward" data-phase="forward">
+      <path d="M476.85 559.35L 509.85 559.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(493.35 559.35) rotate(0.00)" />
+    </g>
+    <g data-step="34" data-action="pivot" data-phase="pivot">
+      <path d="M526.85 559.35A17.0000 17.0000 0 0 0 521.87 547.33" fill="none" stroke="#7735bd" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <g data-step="35" data-action="pivot" data-phase="pivot">
+      <path d="M521.87 547.33A17.0000 17.0000 0 0 0 509.85 542.35" fill="none" stroke="#7735bd" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <g data-step="36" data-action="forward" data-phase="forward">
+      <path d="M509.85 559.35L 509.85 526.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 542.85) rotate(-90.00)" />
+    </g>
+    <g data-step="37" data-action="forward" data-phase="forward">
+      <path d="M509.85 526.35L 509.85 493.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 509.85) rotate(-90.00)" />
+    </g>
+    <g data-step="38" data-action="forward" data-phase="forward">
+      <path d="M509.85 493.35L 509.85 460.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 476.85) rotate(-90.00)" />
+    </g>
+    <g data-step="39" data-action="forward" data-phase="forward">
+      <path d="M509.85 460.35L 509.85 427.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 443.85) rotate(-90.00)" />
+    </g>
+    <g data-step="40" data-action="forward" data-phase="forward">
+      <path d="M509.85 427.35L 509.85 394.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 410.85) rotate(-90.00)" />
+    </g>
+    <g data-step="41" data-action="forward" data-phase="forward">
+      <path d="M509.85 394.35L 509.85 361.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 377.85) rotate(-90.00)" />
+    </g>
+    <g data-step="42" data-action="forward" data-phase="forward">
+      <path d="M509.85 361.35L 509.85 328.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 344.85) rotate(-90.00)" />
+    </g>
+    <g data-step="43" data-action="forward" data-phase="forward">
+      <path d="M509.85 328.35L 509.85 295.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 311.85) rotate(-90.00)" />
+    </g>
+    <g data-step="44" data-action="forward" data-phase="forward">
+      <path d="M509.85 295.35L 509.85 262.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 278.85) rotate(-90.00)" />
+    </g>
+    <g data-step="45" data-action="forward" data-phase="forward">
+      <path d="M509.85 262.35L 509.85 229.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 245.85) rotate(-90.00)" />
+    </g>
+    <g data-step="46" data-action="forward" data-phase="forward">
+      <path d="M509.85 229.35L 509.85 196.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 212.85) rotate(-90.00)" />
+    </g>
+    <g data-step="47" data-action="forward" data-phase="forward">
+      <path d="M509.85 196.35L 509.85 163.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 179.85) rotate(-90.00)" />
+    </g>
+    <g data-step="48" data-action="forward" data-phase="forward">
+      <path d="M509.85 163.35L 509.85 130.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 146.85) rotate(-90.00)" />
+    </g>
+    <g data-step="49" data-action="forward" data-phase="forward">
+      <path d="M509.85 130.35L 509.85 97.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(509.85 113.85) rotate(-90.00)" />
+    </g>
+    <g data-step="50" data-action="pivot" data-phase="pivot">
+      <path d="M509.85 80.35A17.0000 17.0000 0 0 1 521.87 85.33" fill="none" stroke="#7735bd" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <g data-step="51" data-action="pivot" data-phase="pivot">
+      <path d="M521.87 85.33A17.0000 17.0000 0 0 1 526.85 97.35" fill="none" stroke="#7735bd" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <g data-step="52" data-action="forward" data-phase="forward">
+      <path d="M509.85 97.35L 542.85 97.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(526.35 97.35) rotate(0.00)" />
+    </g>
+    <g data-step="53" data-action="pivot" data-phase="pivot">
+      <path d="M559.85 97.35A17.0000 17.0000 0 0 0 554.87 85.33" fill="none" stroke="#7735bd" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <g data-step="54" data-action="pivot" data-phase="pivot">
+      <path d="M554.87 85.33A17.0000 17.0000 0 0 0 542.85 80.35" fill="none" stroke="#7735bd" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <g data-step="55" data-action="forward" data-phase="forward">
+      <path d="M542.85 97.35L 542.85 64.35" fill="none" stroke="#007b68" stroke-width="5" stroke-linecap="round" />
+      <path d="M6 0L-5 -5V5Z" fill="#007b68" data-arrow="displacement" transform="translate(542.85 80.85) rotate(-90.00)" />
+    </g>
+    <path d="M245.85 163.35L245.85 97.35" fill="none" stroke="#142e45" stroke-width="1.6" stroke-dasharray="4 3" />
+    <path d="M261.85 163.35h37" fill="none" stroke="#c54c13" stroke-width="1.5" />
+    <text x="308.85" y="157.35" fill="#c54c13" font-size="17" font-weight="700" text-anchor="start">24 s  开始倒车</text>
+    <text x="308.85" y="182.35" fill="#456177" font-size="15" font-weight="400" text-anchor="start">前方墙格中心距 4.0 m</text>
+    <path d="M228.85 559.35h-75l-36 -36" fill="none" stroke="#7735bd" stroke-width="1.5" />
+    <text x="121.85" y="510.35" fill="#7735bd" font-size="17" font-weight="700" text-anchor="end">原地右转 90°</text>
+    <circle cx="245.85" cy="559.35" r="12" stroke="white" stroke-width="2" fill="#142e45" />
+    <text x="245.85" y="564.35" fill="white" font-size="14" font-weight="700" text-anchor="middle">S</text>
+    <circle cx="542.85" cy="64.35" r="12" stroke="white" stroke-width="2" fill="#142e45" />
+    <text x="542.85" y="69.35" fill="white" font-size="14" font-weight="700" text-anchor="middle">G</text>
+  </g>
+  <text x="796" y="152" fill="#142e45" font-size="22" font-weight="700" text-anchor="start">动作时序</text>
+  <text x="1226" y="152" fill="#456177" font-size="17" font-weight="500" text-anchor="end">56 / 100 步</text>
+  <text x="796" y="202" fill="#285fb0" font-size="16" font-weight="600" text-anchor="start">强制前进</text>
+  <rect x="886" y="189" width="240" height="14" fill="#edf2f6" />
+  <rect x="886.0" y="189" width="4.286" height="14" fill="#285fb0" />
+  <rect x="890.286" y="189" width="4.286" height="14" fill="#285fb0" />
+  <rect x="894.571" y="189" width="4.286" height="14" fill="#285fb0" />
+  <rect x="898.857" y="189" width="4.286" height="14" fill="#285fb0" />
+  <rect x="903.143" y="189" width="4.286" height="14" fill="#285fb0" />
+  <rect x="907.429" y="189" width="4.286" height="14" fill="#285fb0" />
+  <rect x="911.714" y="189" width="4.286" height="14" fill="#285fb0" />
+  <rect x="916.0" y="189" width="4.286" height="14" fill="#285fb0" />
+  <rect x="920.286" y="189" width="4.286" height="14" fill="#285fb0" />
+  <rect x="924.571" y="189" width="4.286" height="14" fill="#285fb0" />
+  <text x="1226" y="202" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">20.0 m</text>
+  <text x="796" y="245" fill="#c54c13" font-size="16" font-weight="600" text-anchor="start">倒车</text>
+  <rect x="886" y="232" width="240" height="14" fill="#edf2f6" />
+  <rect x="937.429" y="232" width="4.286" height="14" fill="#c54c13" />
+  <rect x="941.714" y="232" width="4.286" height="14" fill="#c54c13" />
+  <rect x="946.0" y="232" width="4.286" height="14" fill="#c54c13" />
+  <rect x="950.286" y="232" width="4.286" height="14" fill="#c54c13" />
+  <rect x="954.571" y="232" width="4.286" height="14" fill="#c54c13" />
+  <rect x="958.857" y="232" width="4.286" height="14" fill="#c54c13" />
+  <rect x="963.143" y="232" width="4.286" height="14" fill="#c54c13" />
+  <rect x="967.429" y="232" width="4.286" height="14" fill="#c54c13" />
+  <rect x="971.714" y="232" width="4.286" height="14" fill="#c54c13" />
+  <rect x="976.0" y="232" width="4.286" height="14" fill="#c54c13" />
+  <rect x="980.286" y="232" width="4.286" height="14" fill="#c54c13" />
+  <rect x="984.571" y="232" width="4.286" height="14" fill="#c54c13" />
+  <text x="1226" y="245" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">24.0 m</text>
+  <text x="796" y="288" fill="#7735bd" font-size="16" font-weight="600" text-anchor="start">原地转向</text>
+  <rect x="886" y="275" width="240" height="14" fill="#edf2f6" />
+  <rect x="988.857" y="275" width="4.286" height="14" fill="#7735bd" />
+  <rect x="993.143" y="275" width="4.286" height="14" fill="#7735bd" />
+  <rect x="1031.714" y="275" width="4.286" height="14" fill="#7735bd" />
+  <rect x="1036.0" y="275" width="4.286" height="14" fill="#7735bd" />
+  <rect x="1100.286" y="275" width="4.286" height="14" fill="#7735bd" />
+  <rect x="1104.571" y="275" width="4.286" height="14" fill="#7735bd" />
+  <rect x="1113.143" y="275" width="4.286" height="14" fill="#7735bd" />
+  <rect x="1117.429" y="275" width="4.286" height="14" fill="#7735bd" />
+  <text x="1226" y="288" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">8 次</text>
+  <text x="796" y="331" fill="#007b68" font-size="16" font-weight="600" text-anchor="start">自主前进</text>
+  <rect x="886" y="318" width="240" height="14" fill="#edf2f6" />
+  <rect x="928.857" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="933.143" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="997.429" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1001.714" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1006.0" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1010.286" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1014.571" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1018.857" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1023.143" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1027.429" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1040.286" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1044.571" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1048.857" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1053.143" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1057.429" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1061.714" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1066.0" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1070.286" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1074.571" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1078.857" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1083.143" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1087.429" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1091.714" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1096.0" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1108.857" y="318" width="4.286" height="14" fill="#007b68" />
+  <rect x="1121.714" y="318" width="4.286" height="14" fill="#007b68" />
+  <text x="1226" y="331" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">52.0 m</text>
+  <text x="886.0" y="361" fill="#456177" font-size="14" font-weight="500" text-anchor="middle">0</text>
+  <text x="1006.0" y="361" fill="#456177" font-size="14" font-weight="500" text-anchor="middle">28</text>
+  <text x="1126.0" y="361" fill="#456177" font-size="14" font-weight="500" text-anchor="middle">56</text>
+  <path d="M796 391H1226" fill="none" stroke="#c9d7df" stroke-width="1" />
+  <text x="796" y="436" fill="#142e45" font-size="22" font-weight="700" text-anchor="start">起止位姿</text>
+  <text x="1016" y="436" fill="#456177" font-size="15" font-weight="500" text-anchor="end">x (m)</text>
+  <text x="1116" y="436" fill="#456177" font-size="15" font-weight="500" text-anchor="end">y (m)</text>
+  <text x="1226" y="436" fill="#456177" font-size="15" font-weight="500" text-anchor="end">车头 (°)</text>
+  <text x="796" y="485" fill="#456177" font-size="17" font-weight="400" text-anchor="start">S   起点</text>
+  <text x="1016" y="485" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">14.9</text>
+  <text x="1116" y="485" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">6.1</text>
+  <text x="1226" y="485" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">90.0</text>
+  <text x="796" y="525" fill="#456177" font-size="17" font-weight="400" text-anchor="start">G   目标</text>
+  <text x="1016" y="525" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">32.9</text>
+  <text x="1116" y="525" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">36.1</text>
+  <text x="1226" y="525" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">90.0</text>
+  <text x="796" y="565" fill="#456177" font-size="17" font-weight="400" text-anchor="start">实际终点</text>
+  <text x="1016" y="565" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">32.9</text>
+  <text x="1116" y="565" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">36.1</text>
+  <text x="1226" y="565" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">90.0</text>
+  <path d="M796 603H1226" fill="none" stroke="#c9d7df" stroke-width="1" />
+  <text x="796" y="648" fill="#142e45" font-size="22" font-weight="700" text-anchor="start">最终观测与逐步复核</text>
+  <text x="796" y="693" fill="#456177" font-size="17" font-weight="400" text-anchor="start">快照版本</text>
+  <text x="1226" y="693" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">73</text>
+  <text x="796" y="732" fill="#456177" font-size="17" font-weight="400" text-anchor="start">已观测格</text>
+  <text x="1226" y="732" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">9,454</text>
+  <text x="796" y="771" fill="#456177" font-size="17" font-weight="400" text-anchor="start">观测违规 / 真值违规</text>
+  <text x="1226" y="771" fill="#142e45" font-size="17" font-weight="600" text-anchor="end">0 / 0</text>
+  <rect x="74" y="862" width="24" height="18" fill="url(#unseen)" stroke="#c9d7df" />
+  <text x="109" y="878" fill="#456177" font-size="16" font-weight="400" text-anchor="start">未知</text>
+  <rect x="204" y="862" width="24" height="18" fill="#d1eedc" stroke="#c9d7df" />
+  <text x="239" y="878" fill="#456177" font-size="16" font-weight="400" text-anchor="start">开阔地</text>
+  <rect x="334" y="862" width="24" height="18" fill="#fefefe" stroke="#c9d7df" />
+  <text x="369" y="878" fill="#456177" font-size="16" font-weight="400" text-anchor="start">窄道</text>
+  <rect x="464" y="862" width="24" height="18" fill="#f8db91" stroke="#c9d7df" />
+  <text x="499" y="878" fill="#456177" font-size="16" font-weight="400" text-anchor="start">坡面</text>
+  <rect x="594" y="862" width="24" height="18" fill="#60758a" stroke="#c9d7df" />
+  <text x="629" y="878" fill="#456177" font-size="16" font-weight="400" text-anchor="start">硬墙</text>
+  <text x="1226" y="878" fill="#456177" font-size="16" font-weight="400" text-anchor="end">同线往返段并排显示，箭头表示位移方向。</text>
+</svg>

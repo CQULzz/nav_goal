@@ -12,11 +12,13 @@ endif()
 add_library(nav_goal src/model.cpp src/scenes.cpp src/footprint.cpp src/motion.cpp src/rotation.cpp
                      src/dense.cpp src/seeds.cpp src/roadmap.cpp src/sparsify.cpp src/route.cpp
                      src/map.cpp src/fusion.cpp src/observation.cpp src/index.cpp src/repair.cpp src/prune.cpp src/frontier.cpp
-                     src/local.cpp src/navigator.cpp)
+                     src/local.cpp src/navigator.cpp src/lattice.cpp)
 target_include_directories(nav_goal PUBLIC include)
 
 add_executable(mvp apps/mvp.cpp)
 target_link_libraries(mvp PRIVATE nav_goal)
+add_executable(replay apps/replay.cpp)
+target_link_libraries(replay PRIVATE nav_goal)
 
 enable_testing()
 find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
@@ -28,6 +30,8 @@ foreach(suite IN LISTS suites)
     add_executable(${name} "${suite}")
     target_link_libraries(${name} PRIVATE nav_goal)
     add_test(NAME ${name} COMMAND $<TARGET_FILE:${name}>)
+  elseif(name STREQUAL "T16_replay")
+    add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}" "${suite}" $<TARGET_FILE:replay>)
   elseif(name STREQUAL "T9_mvp")
     add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}" "${suite}" $<TARGET_FILE:mvp>)
   else()

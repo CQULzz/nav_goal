@@ -1,0 +1,33 @@
+{
+  "task": "T16",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T10_tiles",
+    "T11_fusion",
+    "T12_repair",
+    "T13_prune",
+    "T14_frontier",
+    "T15_recovery",
+    "T16_replay",
+    "T1_scenes",
+    "T2_footprint",
+    "T3_motion",
+    "T4_scc",
+    "T5_dense",
+    "T6_seeds",
+    "T7_sparse",
+    "T8_route",
+    "T9_mvp"
+  ],
+  "sha256": {
+    "SUMMARY.md": "71d712f08ae867139fc783e0b4fe3e74284e26b44d16f0552ee69df364aa8d2f",
+    "episodes.csv": "ffd400c0ef4312ed0f1b61f1f5df5a97bd29d8d91221cc0c815f6ec0b4586ded"
+  },
+  "utc": "2026-12-13T05:41:51+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T16",
+  "exit_code": 0
+}

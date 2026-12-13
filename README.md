@@ -69,3 +69,15 @@ python3 scripts/plot_mvp.py build/static build/static/mvp.svg
 ```
 
 多配置生成器使用 `build/offline/Debug/mvp`。将 `all` 换为 `A`、`B`、`C`、`C_exit`、`C_no_bay` 或 `D` 可单独运行。输出目录内包括地形、节点、有向边、轨迹样本和查询统计。命令最后可指定 Halton 补点数，默认 64。完整地图仅用于这项静态实验。
+
+## 有限观测闭环
+
+构建后可运行 [T16 单任务回放](progress/runs/T16/SUMMARY.md)。每次从空图开始。程序逐帧观测、更新可达图、选择局部动作，再用运动学模型步进。
+
+```sh
+python3 scripts/replay.py --scene all --seed 42 --steps 100 --output build/replay
+```
+
+也可用 `--binary` 指定可执行文件。单独选 `A` 开阔地、`B` 可绕行的单向坡、`U` 形陷阱或 `D_free` 自由选路。盲端 `D` 和封闭对照 `sealed` 的前十步固定向北，每步都检查可行性，随后自主决策。步数预算包括这十步。
+
+输出包括汇总 `episodes.csv`、每个场景的逐步记录和最终观测格，以及 [episode.svg](progress/runs/T16/episode.svg)。运行全部场景时绘制 D，单跑时绘制所选场景。结果中 `reached` 表示位置及航向达标，`stopped` 表示提前停止，`budget` 表示步数耗尽。
