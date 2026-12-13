@@ -28,3 +28,9 @@
 - 在 [footprint.hpp](../include/nav_goal/footprint.hpp) 引入最小只读栅格接口 `TerrainMap` 及 `SceneMap` 适配器（支持任意原点、分辨率与负栅格索引），同时保留 `const Scene&` 重载。这样 T2/T3/T4/T5 直接使用静态 `Scene`，T10/T11 的分块 `MapSnapshot` 无需改动足迹核心即可接入。反例与代价：多一次虚函数查询，但每采样仅覆盖约 70–120 格，离线验证耗时仍在毫秒内。
 - 单姿态足迹用精确二维 OBB 与栅格正方形分离轴（SAT）求交，并设微小边界容差 `touch_eps <= 1e-12 * scale` 消除 `cos(π/2)` 浮点残留引发的零面积邻格误触，同时默认加 `margin_m = 0.02 m` 保守单边裕度与 `max_corner_step_m = 0.04 m`（`max_translation_step_m = 0.04 m`、`max_rotation_step_rad = 0.03 rad`、`max_samples = 65536`）。在线性位姿插值下 $\tfrac{1}{2}(\Delta s + R|\Delta\theta|)\le \text{margin\_m}$，同时在 C 场景 1.6 m 窄道 `(14.9, 18.1)` 保留 0.08 m 净空。离散采样不宣称一般连续完备（见 [T2 回执](runs/T2/SUMMARY.md) 中粗步长与零裕度对照）。
 - 遵循“碰撞包络与地形分数分开”与“硬障碍优先”：整车膨胀包络检查硬障碍、越界与未知（同姿态按 `Invalid > HardObstacle > OutOfBounds > Unknown` 归因），中心格按实际车头分箱检查精度与风险分（通行 0.35、原地转向 0.65，均含等）。纯转向在确认底盘 `supports_pivot` 后先扫全弧碰撞包络，再校验地形 `pivot_allowed` 与扫过方向区间的 `pivot_threshold`，保证 C 窄道横摆优先报 `hard_obstacle` 而 B 坡面无墙时报 `pivot_disallowed_by_terrain`。回归测试见 [T2_footprint](../tests/T2_footprint.cpp)。
+
+## D11 · 2026-12-13 · T3 运动、挡位与局部连接
+
+- [运动基元](../include/nav_goal/motion.hpp)用正弧长、实际车头的有符号转角和显式动作表示。倒车仅反转位移，地形分仍查车头。原地转向保留最近行驶挡位，起步无挡位不罚。跨边传入前一条边的 `gear_out`，避免把转向当作换挡或在边界重复收费。
+- [内部扫掠接口](../src/sweep_detail.hpp)复用 T2 的步数上限、足迹、格坐标和风险分。按恒曲率解析采样，中心格禁西移按每个采样处的位移切向判断。仅查首尾会漏掉中段墙格，按净位移判断会漏掉先东后西的弧段。整边通过后以弧长做梯形积分，失败不交付可执行动作或费用。
+- 局部连接器只比较直线或单弧、同挡直线与最小半径弧相切的组合、允许时的转向与直线组合。由弦反求弧长在半径下限附近可能向下舍入，改为提议满足下限的圆弧并重新核对实际末姿（位置 1e-8 m、航向 1e-9 rad），禁止直接改写末姿。半圆两向都试，入口挡位会改变选择。失败仅说明当前候选中未找到可行连接。回归见 [T3_motion](../tests/T3_motion.cpp) 和 [T3 回执](runs/T3/SUMMARY.md)。

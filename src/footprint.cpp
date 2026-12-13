@@ -1,4 +1,5 @@
 #include "nav_goal/footprint.hpp"
+#include "sweep_detail.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -215,7 +216,7 @@ EnvelopeOutcome eval_collision_envelope(const TerrainMap& map, const Vehicle& ve
 
 SweepFailure eval_heading_score(const TerrainQuery& center_query, double yaw_rad,
                                 double threshold, const FootprintConfig& config,
-                                SweepFailure low_score_failure) {
+                                SweepFailure low_score_failure, double* risk_out = nullptr) {
   const std::size_t bin = heading_bin(yaw_rad);
   const double score = center_query.cell.score[bin];
   const double prec = center_query.cell.precision[bin];
@@ -227,6 +228,7 @@ SweepFailure eval_heading_score(const TerrainQuery& center_query, double yaw_rad
   if (config.risk_kappa > 0.0) {
     risk_score = std::clamp(score - config.risk_kappa / std::sqrt(prec), 0.0, 1.0);
   }
+  if (risk_out) *risk_out = risk_score;
   return risk_score >= threshold ? SweepFailure::None : low_score_failure;
 }
 
@@ -265,7 +267,8 @@ bool compute_steps(const Vehicle& vehicle, double ds, double abs_dyaw,
 // verify start-heading pivot score and terrain permission.
 bool run_pivot_segment(const TerrainMap& map, const Vehicle& vehicle, double x_m, double y_m,
                        double start_yaw, double delta_yaw, const FootprintConfig& config,
-                       bool include_start_sample, SweepResult& result) {
+                       bool include_start_sample, SweepResult& result,
+                       std::vector<Pose>* trace = nullptr) {
   const Pose start_pose{x_m, y_m, wrap_yaw(start_yaw)};
   if (!vehicle.supports_pivot) {
     set_failure(result, SweepFailure::PivotUnsupported, start_pose, false, {});
@@ -344,12 +347,13 @@ bool run_pivot_segment(const TerrainMap& map, const Vehicle& vehicle, double x_m
     }
   }
 
+  if (trace) trace->swap(sampled_poses);
   return true;
 }
 
 bool eval_single_pose_into(const TerrainMap& map, const Vehicle& vehicle, const Pose& pose,
                            const FootprintConfig& config, SweepResult& result,
-                           std::vector<CellIndex>& scratch) {
+                           std::vector<CellIndex>& scratch, detail::CenterSample* center = nullptr) {
   ++result.samples_checked;
   const EnvelopeOutcome env = eval_collision_envelope(map, vehicle, pose, config, scratch);
   append_cells(result.affected_cells, scratch);
@@ -357,9 +361,13 @@ bool eval_single_pose_into(const TerrainMap& map, const Vehicle& vehicle, const 
     set_failure(result, env.failure, pose, env.has_cell, env.cell);
     return false;
   }
+  if (center) {
+    center->index = env.center_cell;
+    center->forbid_westward = env.center_query.forbid_westward;
+  }
   const SweepFailure score_fail = eval_heading_score(
       env.center_query, pose.yaw_rad, config.pass_threshold, config,
-      SweepFailure::TraversabilityTooLow);
+      SweepFailure::TraversabilityTooLow, center ? &center->risk_score : nullptr);
   if (score_fail != SweepFailure::None) {
     set_failure(result, score_fail, pose, true, env.center_cell);
     return false;
@@ -368,6 +376,36 @@ bool eval_single_pose_into(const TerrainMap& map, const Vehicle& vehicle, const 
 }
 
 }  // namespace
+
+bool detail::MotionSweep::valid() const {
+  return valid_map(map) && valid_vehicle(vehicle) && valid_config(config);
+}
+
+bool detail::MotionSweep::travel_steps(const Pose& start, double length, double delta,
+                                       std::size_t& steps) {
+  const std::size_t remaining = config.max_samples - result.samples_checked;
+  // Never alias complete turns, even if a caller relaxes the T2 step limits.
+  auto bounds = config;
+  bounds.max_rotation_step_rad = std::min(bounds.max_rotation_step_rad, kPi / 4);
+  if (remaining < 2 || !compute_steps(vehicle, length, std::abs(delta), bounds,
+                                       remaining - 1, steps)) {
+    set_failure(result, SweepFailure::SampleLimitExceeded, start, false, {});
+    return false;
+  }
+  steps = std::max<std::size_t>(1, steps);
+  return true;
+}
+
+bool detail::MotionSweep::sample(const Pose& pose, CenterSample& center) {
+  return eval_single_pose_into(map, vehicle, pose, config, result, scratch, &center);
+}
+
+bool detail::MotionSweep::pivot(const Pose& start, double delta, std::vector<Pose>& samples) {
+  return run_pivot_segment(map, vehicle, start.x_m, start.y_m, start.yaw_rad, delta, config,
+                           true, result, &samples);
+}
+
+void detail::MotionSweep::finish() { compact_cells(result.affected_cells); }
 
 const char* verdict_name(Verdict verdict) {
   switch (verdict) {

@@ -1,0 +1,20 @@
+{
+  "task": "T3",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T1_scenes",
+    "T2_footprint",
+    "T3_motion"
+  ],
+  "sha256": {
+    "SUMMARY.md": "ce2b31b9be0a5bc5fcc52927e662ee50dace943bdd0444df4b730d27eb242f64",
+    "actions.csv": "9ad165bc91d4af96764ca2ae83b33d0e20028a5d7a8eae2f22d30c99a429b078"
+  },
+  "utc": "2026-12-13T02:14:34+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T3",
+  "exit_code": 0
+}
