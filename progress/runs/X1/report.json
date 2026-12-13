@@ -1,0 +1,41 @@
+{
+  "task": "X1",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T10_tiles",
+    "T11_fusion",
+    "T12_repair",
+    "T13_prune",
+    "T14_frontier",
+    "T14_rear",
+    "T15_recovery",
+    "T16_replay",
+    "T16_valley",
+    "T17_baselines",
+    "T18_ablation",
+    "T18_interpolation",
+    "T19_benchmark",
+    "T1_scenes",
+    "T20_delivery",
+    "T2_footprint",
+    "T3_motion",
+    "T4_scc",
+    "T5_dense",
+    "T6_seeds",
+    "T7_sparse",
+    "T8_route",
+    "T9_mvp",
+    "X1_literature"
+  ],
+  "sha256": {
+    "SUMMARY.md": "9558b2f91f055e89f400e62da78c0e28856e2304f82661b9a01b08be096f334a",
+    "sources.csv": "044ac73ee82cbe4c87727d7f0712a3d92e5f0cc82139364f0b47dfe6f95475ec"
+  },
+  "utc": "2026-12-13T10:12:00+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish X1",
+  "exit_code": 0
+}

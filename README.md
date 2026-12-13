@@ -10,6 +10,8 @@
 
 [接力必读 AGENTS.md](AGENTS.md) · [当前进度](progress/STATUS.md) · [任务书](tasks/TASK_BREAKDOWN.md) · [算法设计](design/CONTRACTS.md)
 
+[八项文献与创新边界](research/literature.md)逐页核对航向分层、方向代价、稀疏采样和在线导航，并对照窄谷、单向坡和退路选择的实验记录。
+
 ## 复现离线研究结果
 
 [交付报告](progress/DELIVERY_REPORT.md)汇总了可达性、失败案例、单因素消融和[全任务计时](research/performance.md)。已克隆的仓库在根目录运行以下命令。完整复现会执行全套快速回归，再核对五类小样本，不需要 ROS、网络、显卡或实车。
