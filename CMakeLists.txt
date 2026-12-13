@@ -9,7 +9,7 @@ else()
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-add_library(nav_goal src/model.cpp src/scenes.cpp src/footprint.cpp src/motion.cpp)
+add_library(nav_goal src/model.cpp src/scenes.cpp src/footprint.cpp src/motion.cpp src/rotation.cpp)
 target_include_directories(nav_goal PUBLIC include)
 
 enable_testing()
