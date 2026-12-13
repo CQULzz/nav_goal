@@ -1,0 +1,31 @@
+{
+  "task": "T14",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T10_tiles",
+    "T11_fusion",
+    "T12_repair",
+    "T13_prune",
+    "T14_frontier",
+    "T1_scenes",
+    "T2_footprint",
+    "T3_motion",
+    "T4_scc",
+    "T5_dense",
+    "T6_seeds",
+    "T7_sparse",
+    "T8_route",
+    "T9_mvp"
+  ],
+  "sha256": {
+    "SUMMARY.md": "659a5066a704aa0d63cc13ffd2ccc4111fd5d31bb89bcb0e07950becb603e6e3",
+    "frontiers.csv": "402df820e0e87a336ed54f3c4f867471521f142bd028882cccfc11ee149895b7"
+  },
+  "utc": "2026-12-13T05:30:06+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T14",
+  "exit_code": 0
+}
