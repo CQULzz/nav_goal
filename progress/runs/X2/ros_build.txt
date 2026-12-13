@@ -1,0 +1,49 @@
+X2 | 2026-12-13 | Ubuntu 22.04.5 x86_64 | baseline 2aeba34
+cmake version 3.22.1
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
+Python 3.10.12
+Offline Debug (-g -O1), no ROS environment
+$ env -i HOME="$HOME" PATH=/usr/bin:/bin LANG=C.UTF-8 CTEST_PARALLEL_LEVEL=3 python3 scripts/bootstrap.py --verify
+100% tests passed, 0 tests failed out of 27
+
+Total Test time (real) =  21.20 sec
+PASS: 27 suites. No task marked complete.
+exit=0
+$ env -i HOME="$HOME" PATH=/usr/bin:/bin LANG=C.UTF-8 ctest --test-dir build/offline -C Debug -R '^X2_ros_adapter$' -V
+27: axes=4 bins=8 fractional_mask=ok hard_unknown=ok
+27: age_limit_ns=500000000 skew_ns=1 ordering=ok rejected_atomic=ok
+27: rear_default=off unconfirmed_visits=0
+27: C frames=15 shifts=1 trace=matched
+27: D_free frames=57 shifts=2 trace=matched
+1/1 Test #27: X2_ros_adapter ...................   Passed    0.62 sec
+100% tests passed, 0 tests failed out of 1
+exit=0
+
+ROS 2 Release, no user overlay
+$ env -i PATH=/usr/bin:/bin HOME="$HOME" LANG=C.UTF-8 bash --noprofile --norc -c 'source /opt/ros/humble/setup.bash && python3 scripts/check_ros.py --output build/ros_build.txt'
+ROS 2 humble on Linux x86_64, Python 3.10.12, colcon-core 0.20.1
+ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=95 MAKEFLAGS=-j2 CMAKE_BUILD_PARALLEL_LEVEL=2
+$ colcon --log-base build/ros2-nlzhvb7h/log build --base-paths ros2 --packages-select nav_goal_ros --executor sequential --build-base build/ros2-nlzhvb7h/build --install-base build/ros2-nlzhvb7h/install --cmake-args -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
+Starting >>> nav_goal_ros
+Finished <<< nav_goal_ros [50.5s]
+
+Summary: 1 package finished [50.7s]
+exit=0
+$ colcon --log-base build/ros2-nlzhvb7h/log test --base-paths ros2 --packages-select nav_goal_ros --executor sequential --build-base build/ros2-nlzhvb7h/build --install-base build/ros2-nlzhvb7h/install --return-code-on-test-failure
+Starting >>> nav_goal_ros
+Finished <<< nav_goal_ros [0.34s]
+
+Summary: 1 package finished [0.60s]
+exit=0
+$ colcon --log-base build/ros2-nlzhvb7h/log test-result --verbose --all --test-result-base build/ros2-nlzhvb7h/build
+build/ros2-nlzhvb7h/build/nav_goal_ros/Testing/20261213-1150/Test.xml: 1 test, 0 errors, 0 failures, 0 skipped
+build/ros2-nlzhvb7h/build/nav_goal_ros/test_results/nav_goal_ros/adapter_test.gtest.xml: 4 tests, 0 errors, 0 failures, 0 skipped
+
+Summary: 5 tests, 0 errors, 0 failures, 0 skipped
+exit=0
+PASS adapter_test (4 gtest cases): nav_goal_ros.AdapterTest.ValleyC, nav_goal_ros.AdapterTest.StaleBodyScanCanBeCorrected, nav_goal_ros.AdapterTest.MaskedBodyHeadingStops, nav_goal_ros.AdapterTest.SimulationTimeNanoseconds
+$ bash -c 'source "$1" && exec "$2"' smoke build/ros2-nlzhvb7h/install/local_setup.bash build/ros2-nlzhvb7h/install/nav_goal_ros/lib/nav_goal_ros/flat_scan.py
+[INFO] [1797162646.906455346] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+PASS flat_scan seq=1 reverse->forward length_m=2.0 samples=51
+exit=0
+check_ros.py exit=0

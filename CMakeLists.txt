@@ -14,6 +14,9 @@ add_library(nav_goal src/model.cpp src/scenes.cpp src/footprint.cpp src/motion.c
                      src/map.cpp src/fusion.cpp src/observation.cpp src/index.cpp src/repair.cpp src/prune.cpp src/frontier.cpp
                      src/local.cpp src/navigator.cpp src/lattice.cpp src/baselines.cpp)
 target_include_directories(nav_goal PUBLIC include)
+if(NOT PROJECT_IS_TOP_LEVEL)
+  return()  # A parent project (e.g. ros2/nav_goal_ros) only needs the core.
+endif()
 
 add_executable(mvp apps/mvp.cpp)
 target_link_libraries(mvp PRIVATE nav_goal)
@@ -41,6 +44,11 @@ foreach(suite IN LISTS suites)
   if(suite MATCHES "\\.cpp$")
     add_executable(${name} "${suite}")
     target_link_libraries(${name} PRIVATE nav_goal)
+    if(name STREQUAL "X2_ros_adapter")
+      target_sources(${name} PRIVATE ros2/nav_goal_ros/src/adapter.cpp)
+      target_include_directories(${name} PRIVATE ros2/nav_goal_ros/include apps)
+      target_compile_definitions(${name} PRIVATE SOURCE_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
+    endif()
     add_test(NAME ${name} COMMAND $<TARGET_FILE:${name}>)
   elseif(name STREQUAL "T18_ablation")
     add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}" "${suite}" $<TARGET_FILE:ablate>)

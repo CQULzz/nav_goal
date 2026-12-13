@@ -1,0 +1,6 @@
+nav_goal_debug:
+  ros__parameters:
+    max_age_ms: 500
+    supports_pivot: false
+    rear_observation: false
+    use_sim_time: false

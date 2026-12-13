@@ -29,7 +29,7 @@
 | T19 | 性能 · 单次任务的构图成本与收益边界 | T18 | [已验收](runs/T19/SUMMARY.md) · [测试](runs/T19/report.json) |
 | T20 | 里程碑 C · 离线复现与研究结论审计 | T19 | [已验收](runs/T20/SUMMARY.md) · [测试](runs/T20/report.json) |
 | X1 | 论文 · 文献真实性和创新边界核验 | T0 | [已验收](runs/X1/SUMMARY.md) · [测试](runs/X1/report.json) |
-| X2 | 集成 · ROS 2 八方向输入与轨迹适配 | T16 | 未验收 |
+| X2 | 集成 · ROS 2 八方向输入与轨迹适配 | T16 | [已验收](runs/X2/SUMMARY.md) · [测试](runs/X2/report.json) |
 | X3 | 仿真 · 三维动力学与倒车成对试验 | X2 T17 | 未验收 |
 | X4 | 数据 · 真实野外离线回放与建图压力测试 | T11 | 未验收 |
 | X5 | 论文 · 汇总全链路证据与局限 | T20 X1 X3 X4 | 未验收 |
