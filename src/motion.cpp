@@ -209,34 +209,30 @@ MotionResult detail::evaluate_candidate(const TerrainMap& map, const Vehicle& ve
   return edge;
 }
 
-MotionResult connect_local(const TerrainMap& map, const Vehicle& vehicle, const Pose& start,
-                           const Pose& goal, Gear incoming, const MotionConfig& config) {
-  MotionResult best;
-  best.end = start;
-  best.gear_in = best.gear_out = incoming;
-  if (!valid_request({map, vehicle, config.footprint}, config, start, incoming) ||
-      !finite_pose(goal)) return best;
-
+std::vector<MotionResult> detail::local_candidates(const TerrainMap& map, const Vehicle& vehicle,
+                                                    const Pose& start, const Pose& goal, Gear incoming,
+                                                    const MotionConfig& config, bool collect_cells) {
+  MotionResult failure;
+  failure.end = start;
+  failure.gear_in = failure.gear_out = incoming;
   const double dx = goal.x_m - start.x_m, dy = goal.y_m - start.y_m;
   const double distance = std::hypot(dx, dy);
-  if (!std::isfinite(distance)) return best;
+  if (!valid_request({map, vehicle, config.footprint}, config, start, incoming) ||
+      !finite_pose(goal) || !std::isfinite(distance)) return {failure};
+
+  std::vector<MotionResult> candidates;
+  const auto consider = [&](const std::vector<MotionPrimitive>& commands) {
+    candidates.push_back(evaluate_candidate(map, vehicle, start, commands, incoming,
+                                             config, goal, collect_cells));
+  };
   const double yaw = wrap_yaw(start.yaw_rad);
   const double delta = shortest_yaw_delta(yaw, goal.yaw_rad);
   if (distance <= kPositionTolerance) {
     std::vector<MotionPrimitive> commands;
     if (std::abs(delta) > kYawTolerance) commands.push_back({Action::Pivot, 0, delta});
-    return evaluate_motion(map, vehicle, start, commands, incoming, config, goal);
+    consider(commands);
+    return candidates;
   }
-
-  best.verdict = Verdict::Blocked;
-  best.failure = MotionFailure::NoLocalConnection;
-  const auto consider = [&](const std::vector<MotionPrimitive>& commands) {
-    auto edge = evaluate_motion(map, vehicle, start, commands, incoming, config, goal);
-    if (best.failure == MotionFailure::NoLocalConnection ||
-        priority(edge.verdict) > priority(best.verdict) ||
-        (edge.ok() && best.ok() && edge.cost.total() < best.cost.total()))
-      best = std::move(edge);
-  };
 
   // An arc's chord is parallel to the midpoint tangent. At a half turn
   // either signed angle can reach the goal, but in opposite gears.
@@ -290,7 +286,24 @@ MotionResult connect_local(const TerrainMap& map, const Vehicle& vehicle, const 
       if (commands.size() > 1) consider(commands);
     }
   }
-  return best;
+  if (candidates.empty()) {
+    failure.verdict = Verdict::Blocked;
+    failure.failure = MotionFailure::NoLocalConnection;
+    candidates.push_back(std::move(failure));
+  }
+  return candidates;
+}
+
+MotionResult connect_local(const TerrainMap& map, const Vehicle& vehicle, const Pose& start,
+                           const Pose& goal, Gear incoming, const MotionConfig& config) {
+  auto candidates = detail::local_candidates(map, vehicle, start, goal, incoming, config, true);
+  auto best = candidates.begin();
+  for (auto it = candidates.begin() + 1; it != candidates.end(); ++it) {
+    if (priority(it->verdict) > priority(best->verdict) ||
+        (it->ok() && best->ok() && it->cost.total() < best->cost.total()))
+      best = it;
+  }
+  return std::move(*best);
 }
 
 }  // namespace nav_goal

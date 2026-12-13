@@ -10,7 +10,7 @@ else()
 endif()
 
 add_library(nav_goal src/model.cpp src/scenes.cpp src/footprint.cpp src/motion.cpp src/rotation.cpp
-                     src/dense.cpp src/seeds.cpp src/roadmap.cpp src/sparsify.cpp)
+                     src/dense.cpp src/seeds.cpp src/roadmap.cpp src/sparsify.cpp src/route.cpp)
 target_include_directories(nav_goal PUBLIC include)
 
 enable_testing()

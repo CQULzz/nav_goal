@@ -40,4 +40,10 @@ MotionResult evaluate_candidate(const TerrainMap& map, const Vehicle& vehicle, c
                                 const MotionConfig& config, std::optional<Pose> goal,
                                 bool collect_cells);
 
+// All checked T3 alternatives, including failures. A more expensive arrival
+// in a different gear may save a later shift. Always returns at least one result.
+std::vector<MotionResult> local_candidates(const TerrainMap& map, const Vehicle& vehicle,
+                                           const Pose& start, const Pose& goal, Gear incoming,
+                                           const MotionConfig& config, bool collect_cells);
+
 }  // namespace nav_goal::detail
