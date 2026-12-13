@@ -1,0 +1,38 @@
+{
+  "task": "T20",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T10_tiles",
+    "T11_fusion",
+    "T12_repair",
+    "T13_prune",
+    "T14_frontier",
+    "T15_recovery",
+    "T16_replay",
+    "T17_baselines",
+    "T18_ablation",
+    "T18_interpolation",
+    "T19_benchmark",
+    "T1_scenes",
+    "T20_delivery",
+    "T2_footprint",
+    "T3_motion",
+    "T4_scc",
+    "T5_dense",
+    "T6_seeds",
+    "T7_sparse",
+    "T8_route",
+    "T9_mvp"
+  ],
+  "sha256": {
+    "SUMMARY.md": "e98c0ba90e08433dfb4dba6c16fa894d59b0f94e868e859bd65878f63f4b663d",
+    "audit.md": "1482234e37c0d6902522147fdaa6bdf8da04c7558edcc73ea1e7fe964746bdda"
+  },
+  "utc": "2026-12-13T08:16:22+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T20",
+  "exit_code": 0
+}

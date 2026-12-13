@@ -8,6 +8,17 @@
 
 [接力必读 AGENTS.md](AGENTS.md) · [当前进度](progress/STATUS.md) · [任务书](tasks/TASK_BREAKDOWN.md) · [算法设计](design/CONTRACTS.md)
 
+## 复现离线研究结果
+
+[交付报告](progress/DELIVERY_REPORT.md)汇总了可达性、失败案例、单因素消融和[全任务计时](research/performance.md)。已克隆的仓库在根目录运行以下命令。完整复现会执行全套快速回归，再核对五类小样本，不需要 ROS、网络、显卡或实车。
+
+```sh
+python3 scripts/reproduce.py
+git status --short
+```
+
+单独核对归档数据、结论表格和本地引用可用 `python3 scripts/reproduce.py --audit-only`。复现实验写入被忽略的 `build/` 下的临时目录，完成后删除该临时目录，工作区应保持干净。计时和内存不要求与归档机器相同。Linux 上可先用 `cmake -S . -B build/offline -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS_DEBUG="-g -O1"` 保留断言并加速回归，使用 `CTEST_PARALLEL_LEVEL=3 python3 scripts/reproduce.py` 并行执行快测。正式性能实验按[单独命令](progress/runs/T19/SUMMARY.md)串行运行。
+
 ## 在另一台电脑开工
 
 ```bash
