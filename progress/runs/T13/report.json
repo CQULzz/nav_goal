@@ -1,0 +1,30 @@
+{
+  "task": "T13",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T10_tiles",
+    "T11_fusion",
+    "T12_repair",
+    "T13_prune",
+    "T1_scenes",
+    "T2_footprint",
+    "T3_motion",
+    "T4_scc",
+    "T5_dense",
+    "T6_seeds",
+    "T7_sparse",
+    "T8_route",
+    "T9_mvp"
+  ],
+  "sha256": {
+    "SUMMARY.md": "b09f6642d7d9246137ac3fd3c451d5d5f36b9c3634617bace85521a1ffaa1e02",
+    "prune.csv": "fba5b5a2f7096763b1c6346c142d549d62c3f297a9e1d54a81c087bc6dee9207"
+  },
+  "utc": "2026-12-13T05:20:26+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T13",
+  "exit_code": 0
+}
