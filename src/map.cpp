@@ -198,7 +198,8 @@ bool TileMap::apply(const std::vector<CellUpdate>& updates) {
 }
 
 MapChanges TileMap::consume() {
-  MapChanges result{current_, {}, {}};
+  MapChanges result{current_, {}, {}, consumed_version_};
+  consumed_version_ = current_.version();
   result.dirty.swap(dirty_);
   result.hard_hits.swap(hard_hits_);
   return result;

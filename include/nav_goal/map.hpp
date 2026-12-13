@@ -87,6 +87,7 @@ struct MapChanges {
   MapSnapshot snapshot;
   std::set<TileKey> dirty;      // Union of all changed tiles since the last consume().
   std::set<TileKey> hard_hits;  // Includes obstacles cleared before consumption.
+  std::uint64_t base_version{};  // Version at the previous consumption.
 };
 
 class TileMap {
@@ -103,6 +104,7 @@ class TileMap {
  private:
   MapSnapshot current_;
   std::set<TileKey> dirty_, hard_hits_;
+  std::uint64_t consumed_version_{};
 };
 
 }  // namespace nav_goal

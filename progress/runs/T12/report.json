@@ -1,0 +1,29 @@
+{
+  "task": "T12",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T10_tiles",
+    "T11_fusion",
+    "T12_repair",
+    "T1_scenes",
+    "T2_footprint",
+    "T3_motion",
+    "T4_scc",
+    "T5_dense",
+    "T6_seeds",
+    "T7_sparse",
+    "T8_route",
+    "T9_mvp"
+  ],
+  "sha256": {
+    "SUMMARY.md": "0f8e8bf598691b9064ab5f4c6650199d04dbd85c57658f63fa36c778e728b8ec",
+    "repair.csv": "5bd05772a5acff8cc47dbdf353378da34068f365500113bbe3b342c5781c33c6"
+  },
+  "utc": "2026-12-13T05:11:35+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T12",
+  "exit_code": 0
+}

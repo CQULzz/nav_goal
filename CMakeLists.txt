@@ -11,7 +11,7 @@ endif()
 
 add_library(nav_goal src/model.cpp src/scenes.cpp src/footprint.cpp src/motion.cpp src/rotation.cpp
                      src/dense.cpp src/seeds.cpp src/roadmap.cpp src/sparsify.cpp src/route.cpp
-                     src/map.cpp src/fusion.cpp src/observation.cpp)
+                     src/map.cpp src/fusion.cpp src/observation.cpp src/index.cpp src/repair.cpp)
 target_include_directories(nav_goal PUBLIC include)
 
 add_executable(mvp apps/mvp.cpp)
