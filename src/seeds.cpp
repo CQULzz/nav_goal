@@ -185,14 +185,14 @@ struct Detector {
   }
 };
 
-bool higher(const Seed& a, const Seed& b) {
+}  // namespace
+
+bool seed_precedes(const Seed& a, const Seed& b) {
   if (a.priority() != b.priority()) return a.priority() > b.priority();
   if (a.opposite_gap != b.opposite_gap) return a.opposite_gap > b.opposite_gap;
   if (a.cell != b.cell) return a.cell < b.cell;
   return a.pose.yaw_rad < b.pose.yaw_rad;
 }
-
-}  // namespace
 
 bool Seed::protected_anchor() const {
   return roles.count(SeedRole::Portal) || roles.count(SeedRole::Turnaround);
@@ -226,7 +226,7 @@ std::vector<Seed> find_seeds(const TerrainMap& map, const Vehicle& vehicle,
     detector.collect(p, proposals);
   }
   std::sort(proposals.begin(), proposals.end(), [](const Proposal& a, const Proposal& b) {
-    return higher(a.seed, b.seed);
+    return seed_precedes(a.seed, b.seed);
   });
 
   std::map<std::pair<CellIndex, HeadingMask>, Seed> unique;
@@ -263,7 +263,7 @@ std::vector<Seed> find_seeds(const TerrainMap& map, const Vehicle& vehicle,
   }
   std::vector<Seed> seeds;
   for (auto& item : unique) seeds.push_back(std::move(item.second));
-  std::sort(seeds.begin(), seeds.end(), higher);
+  std::sort(seeds.begin(), seeds.end(), seed_precedes);
   return seeds;
 }
 

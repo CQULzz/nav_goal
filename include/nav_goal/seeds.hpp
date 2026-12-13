@@ -33,6 +33,9 @@ struct Seed {
   int priority() const;
 };
 
+// Deterministic T6 order, also used when admitting precomputed candidates.
+bool seed_precedes(const Seed& a, const Seed& b);
+
 struct SeedConfig {
   MotionConfig motion{};
   double side_widths{0.8};       // Lateral probe distance in vehicle widths.

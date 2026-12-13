@@ -1,0 +1,24 @@
+{
+  "task": "T7",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T1_scenes",
+    "T2_footprint",
+    "T3_motion",
+    "T4_scc",
+    "T5_dense",
+    "T6_seeds",
+    "T7_sparse"
+  ],
+  "sha256": {
+    "SUMMARY.md": "78cbcc9193710d14462e782eb51c12fd3cb0b9a6171554a4b60134f1cb30f116",
+    "admission.csv": "2f52ad214ab868720f026ab7afa50870358ca645ca09650771733112671f0bd6"
+  },
+  "utc": "2026-12-13T04:31:58+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T7",
+  "exit_code": 0
+}
