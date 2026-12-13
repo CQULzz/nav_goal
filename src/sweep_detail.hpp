@@ -4,6 +4,10 @@
 
 namespace nav_goal::detail {
 
+// Shared scoring for a known cell. Missing precision never means a zero score.
+SweepFailure heading_risk(const Cell& cell, std::size_t bin, const FootprintConfig& config,
+                          double& risk);
+
 // Internal bridge for exact curved samples. Reuse T2's grid conversion,
 // heading score, sampling budget and dependency collection without re-querying.
 struct CenterSample {
@@ -26,6 +30,8 @@ struct MotionSweep {
   bool pivot(const Pose& start, double delta, std::vector<Pose>& samples);
   void finish();
 };
+
+bool valid_motion_config(const MotionSweep& sweep, const MotionConfig& config);
 
 // Search candidates use the same T3 sweep and price as executable edges.
 // Only collecting and sorting the dependency union is optional.

@@ -6,6 +6,15 @@
 #include <utility>
 
 namespace nav_goal {
+
+bool detail::valid_motion_config(const MotionSweep& sweep, const MotionConfig& cfg) {
+  const auto nonnegative = [](double x) { return std::isfinite(x) && x >= 0; };
+  return sweep.valid() && sweep.vehicle.min_turn_radius_m > 0 &&
+         std::isfinite(cfg.reverse_factor) && cfg.reverse_factor > 0 &&
+         nonnegative(cfg.terrain_weight) && nonnegative(cfg.switch_cost) &&
+         nonnegative(cfg.pivot_cost_per_rad);
+}
+
 namespace {
 
 constexpr double kPositionTolerance = 1e-8;
@@ -17,12 +26,8 @@ bool finite_pose(const Pose& p) {
 
 bool valid_request(const detail::MotionSweep& sweep, const MotionConfig& cfg,
                    const Pose& start, Gear incoming) {
-  const auto nonnegative = [](double x) { return std::isfinite(x) && x >= 0; };
-  return sweep.valid() && sweep.vehicle.min_turn_radius_m > 0 && finite_pose(start) &&
-         (incoming == Gear::None || incoming == Gear::Forward || incoming == Gear::Reverse) &&
-         std::isfinite(cfg.reverse_factor) && cfg.reverse_factor > 0 &&
-         nonnegative(cfg.terrain_weight) && nonnegative(cfg.switch_cost) &&
-         nonnegative(cfg.pivot_cost_per_rad);
+  return detail::valid_motion_config(sweep, cfg) && finite_pose(start) &&
+         (incoming == Gear::None || incoming == Gear::Forward || incoming == Gear::Reverse);
 }
 
 bool valid_command(const MotionPrimitive& cmd) {

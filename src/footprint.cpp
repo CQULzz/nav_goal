@@ -6,6 +6,20 @@
 #include <stdexcept>
 
 namespace nav_goal {
+
+SweepFailure detail::heading_risk(const Cell& cell, std::size_t bin, const FootprintConfig& config,
+                                  double& risk) {
+  if (bin >= kHeadings) return SweepFailure::InvalidInput;
+  const double score = cell.score[bin], prec = cell.precision[bin];
+  if (!std::isfinite(score) || score < 0.0 || score > 1.0 || !std::isfinite(prec) || prec < 0.0)
+    return SweepFailure::InvalidInput;
+  if (prec <= config.min_precision) return SweepFailure::UnknownTerrain;
+  risk = score;
+  if (config.risk_kappa > 0)
+    risk = std::clamp(score - config.risk_kappa / std::sqrt(prec), 0.0, 1.0);
+  return SweepFailure::None;
+}
+
 namespace {
 
 constexpr double kMaxCellCoord = 1e8;
@@ -217,17 +231,9 @@ EnvelopeOutcome eval_collision_envelope(const TerrainMap& map, const Vehicle& ve
 SweepFailure eval_heading_score(const TerrainQuery& center_query, double yaw_rad,
                                 double threshold, const FootprintConfig& config,
                                 SweepFailure low_score_failure, double* risk_out = nullptr) {
-  const std::size_t bin = heading_bin(yaw_rad);
-  const double score = center_query.cell.score[bin];
-  const double prec = center_query.cell.precision[bin];
-  if (!std::isfinite(score) || score < 0.0 || score > 1.0 || !std::isfinite(prec) || prec < 0.0) {
-    return SweepFailure::InvalidInput;
-  }
-  if (prec <= config.min_precision) return SweepFailure::UnknownTerrain;
-  double risk_score = score;
-  if (config.risk_kappa > 0.0) {
-    risk_score = std::clamp(score - config.risk_kappa / std::sqrt(prec), 0.0, 1.0);
-  }
+  double risk_score;
+  const auto status = detail::heading_risk(center_query.cell, heading_bin(yaw_rad), config, risk_score);
+  if (status != SweepFailure::None) return status;
   if (risk_out) *risk_out = risk_score;
   return risk_score >= threshold ? SweepFailure::None : low_score_failure;
 }
