@@ -15,6 +15,7 @@ struct DenseConfig {
   double spacing_m{1.0};
   std::size_t max_expansions{1000000};
   MotionConfig motion{};
+  bool cardinal_only{};  // Only axial straight moves and pivots. Require on-grid goals.
 };
 
 // Half-open world bounds for lattice vertices. Sweeps always use the actual

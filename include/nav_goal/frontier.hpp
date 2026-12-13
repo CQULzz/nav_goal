@@ -12,6 +12,11 @@ struct FrontierConfig {
   double penalty{25}, distance_weight{1}, alignment_weight{1}, return_weight{.1};
   double probe_m{1.5};  // T12 default. Bounded to 512 cells like T11.
   HeadingMask headings{0xff};
+  // Optional replacement for all outbound queries. Return-risk labels still
+  // use the same verified directed roads for every method.
+  using Solver = RouteResult (*)(const TerrainMap&, const Roadmap&, const Vehicle&,
+                                 const Pose&, const Pose&, Gear, const RouteConfig&);
+  Solver solve{search_route};
 };
 
 struct FrontierCandidate {

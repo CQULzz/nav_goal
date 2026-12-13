@@ -68,12 +68,15 @@ void ObservedLattice::refresh(const MapSnapshot& map, const std::vector<CellInde
   previous_ = map;
 }
 
-RepairView ObservedLattice::update(const MapSnapshot& map, const std::vector<CellIndex>& observed) {
+RepairView ObservedLattice::update(const MapSnapshot& map, const std::vector<CellIndex>& observed,
+                                   const SiteFilter& keep) {
   refresh(map, observed);
   stats_ = {};
   RepairView out{Roadmap(cfg_.switch_cost), {}, {}, {}, map.version()};
   for (std::size_t id = 0; id < sites_.size(); ++id) {
     auto& site = sites_[id];
+    site.enabled = !keep || keep(site.cell, map.at(site.cell.i, site.cell.j));
+    if (!site.enabled) continue;
     const double x = map.origin_x_m() + (site.cell.i + .5) / 5;
     const double y = map.origin_y_m() + (site.cell.j + .5) / 5;
     if (!site.turns) {
@@ -107,10 +110,12 @@ RepairView ObservedLattice::update(const MapSnapshot& map, const std::vector<Cel
 
   for (std::size_t id = 0; id < sites_.size(); ++id) {
     auto& site = sites_[id];
+    if (!site.enabled) continue;
     for (std::size_t d = 0; d < 4; ++d) {
       const auto it = ids_.find({site.cell.i + di[d], site.cell.j + dj[d]});
       if (it == ids_.end()) continue;
       const auto& other = sites_[it->second];
+      if (!other.enabled) continue;
       const auto shared = site.turns->graph.feasible_mask() & other.turns->graph.feasible_mask();
       for (std::size_t reverse = 0; reverse < 2; ++reverse) {
         const auto k = (2*d + 4*reverse) % kHeadings;

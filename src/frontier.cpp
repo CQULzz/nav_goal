@@ -95,14 +95,14 @@ FrontierPlan plan_frontier(const MapSnapshot& map, const RepairView& view, const
                            Pose start, Pose goal, Gear gear, const FrontierConfig& cfg,
                            const std::set<CellIndex>& excluded) {
   FrontierPlan plan;
-  if (map.version() != view.version || !std::isfinite(cfg.probe_m) || cfg.probe_m <= 0 ||
+  if (!cfg.solve || map.version() != view.version || !std::isfinite(cfg.probe_m) || cfg.probe_m <= 0 ||
       cfg.probe_m > 512 * map.resolution_m() ||
       (!view.frontiers.empty() && *view.frontiers.rbegin() >= view.graph.hubs().size()))
     return plan;
   for (double weight : {cfg.penalty, cfg.distance_weight, cfg.alignment_weight, cfg.return_weight})
     if (!std::isfinite(weight) || weight < 0) return plan;
 
-  plan.prefix = search_route(map, view.graph, car, start, goal, gear, cfg.route);
+  plan.prefix = cfg.solve(map, view.graph, car, start, goal, gear, cfg.route);
   plan.goal_failure = plan.prefix.failure;
   if (plan.prefix.ok()) {
     plan.kind = PlanKind::Goal;
@@ -128,7 +128,7 @@ FrontierPlan plan_frontier(const MapSnapshot& map, const RepairView& view, const
       c.distance = std::hypot(dx, dy);
       c.alignment = std::abs(shortest_yaw_delta(p.yaw_rad,
           c.distance > 1e-8 ? std::atan2(dy, dx) : goal.yaw_rad));
-      auto route = search_route(map, view.graph, car, start, p, gear, cfg.route);
+      auto route = cfg.solve(map, view.graph, car, start, p, gear, cfg.route);
       c.outbound = route.cost;
       c.return_cost = inf;
       c.reachable = route.ok();

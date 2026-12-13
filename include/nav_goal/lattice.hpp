@@ -3,6 +3,7 @@
 #include "nav_goal/repair.hpp"
 
 #include <array>
+#include <functional>
 #include <optional>
 
 namespace nav_goal {
@@ -13,7 +14,9 @@ namespace nav_goal {
 class ObservedLattice {
  public:
   ObservedLattice(CellIndex origin, Vehicle car, MotionConfig cfg = {});
-  RepairView update(const MapSnapshot& map, const std::vector<CellIndex>& observed);
+  using SiteFilter = std::function<bool(CellIndex, const TerrainQuery&)>;
+  RepairView update(const MapSnapshot& map, const std::vector<CellIndex>& observed,
+                    const SiteFilter& keep = {});
   RepairStats rechecks() const { return stats_; }  // Last update, including first checks.
 
  private:
@@ -23,6 +26,7 @@ class ObservedLattice {
   };
   struct Site {
     CellIndex cell;
+    bool enabled{};
     std::optional<LocalRotations> turns;
     std::uint64_t version{};
     std::array<HubId, kHeadings> hub{};  // By feasible heading in the current view.

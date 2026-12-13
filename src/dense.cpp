@@ -34,7 +34,7 @@ using Library = std::array<std::vector<Move>, kHeadings>;
 // A circular fillet consumes R*tan(22.5 degrees) of each tangent. Extend
 // each tangent to an integral number of axial or diagonal lattice steps.
 // This gives exact lattice endpoints without rounding a driven arc.
-Library make_moves(const Vehicle& car, double spacing) {
+Library make_moves(const Vehicle& car, double spacing, bool cardinal_only) {
   constexpr int dx[] = {1, 1, 0, -1, -1, -1, 0, 1};
   constexpr int dy[] = {0, 1, 1, 1, 0, -1, -1, -1};
   const double tangent = car.min_turn_radius_m * std::tan(kStep / 2);
@@ -42,8 +42,10 @@ Library make_moves(const Vehicle& car, double spacing) {
   Library moves;
   for (int k = 0; k < 8; ++k) {
     for (int sign : {1, -1}) {
+      if (cardinal_only && k % 2) continue;
       const auto action = sign > 0 ? Action::Forward : Action::Reverse;
       moves[k].push_back({sign * dx[k], sign * dy[k], k, {{action, stride(k), 0}}});
+      if (cardinal_only) continue;
       for (int turn : {1, -1}) {
         const int h = (k + turn + 8) % 8;
         const int a = static_cast<int>(std::ceil(tangent / stride(k)));
@@ -157,8 +159,9 @@ DenseResult search_dense(const TerrainMap& map, const DenseBounds& bounds,
   const State root{0, 0, static_cast<int>(heading_bin(start.yaw_rad)), incoming};
   const double offset = shortest_yaw_delta(root.heading * kStep, start.yaw_rad);
   const Lattice grid{first.end, spacing, offset, std::cos(offset), std::sin(offset)};
-  const auto library = make_moves(vehicle, spacing);
+  const auto library = make_moves(vehicle, spacing, config.cardinal_only);
   const bool exact = grid.on_grid(goal);
+  if (config.cardinal_only && !exact) return fail(Verdict::Invalid, DenseFailure::InvalidInput);
   const auto distance = [&](const Pose& p) { return std::hypot(goal.x_m - p.x_m, goal.y_m - p.y_m); };
   const auto heuristic = [&](const Pose& p) {
     // Travel dominates chord length times the cheaper gear factor. Terrain,
