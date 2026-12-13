@@ -1,0 +1,27 @@
+{
+  "task": "T10",
+  "passed": true,
+  "tests": [
+    "T0_contract",
+    "T0_relay",
+    "T10_tiles",
+    "T1_scenes",
+    "T2_footprint",
+    "T3_motion",
+    "T4_scc",
+    "T5_dense",
+    "T6_seeds",
+    "T7_sparse",
+    "T8_route",
+    "T9_mvp"
+  ],
+  "sha256": {
+    "SUMMARY.md": "a3b18eb40eb10a88c9dae9d226229cda4bf0c556d71106508915a00f04d03bbb",
+    "tiles.csv": "736f5a31750f99ba531c9eb90142a7e2708c495ff0608b7d5bbd158385c13f57"
+  },
+  "utc": "2026-12-13T05:03:41+00:00",
+  "platform": "Linux",
+  "python": "3.10.12",
+  "command": "python3 scripts/bootstrap.py --finish T10",
+  "exit_code": 0
+}

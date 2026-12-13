@@ -4,6 +4,9 @@
 
 namespace nav_goal::detail {
 
+// Same half-open boundaries and index range for registration and footprint checks.
+bool world_to_cell(const TerrainMap& map, double x, double y, CellIndex& out);
+
 // Shared scoring for a known cell. Missing precision never means a zero score.
 SweepFailure heading_risk(const Cell& cell, std::size_t bin, const FootprintConfig& config,
                           double& risk);

@@ -384,6 +384,12 @@ bool eval_single_pose_into(const TerrainMap& map, const Vehicle& vehicle, const 
 
 }  // namespace
 
+bool detail::world_to_cell(const TerrainMap& map, double x, double y, CellIndex& out) {
+  return valid_map(map) &&
+         world_to_cell_axis(x, map.origin_x_m(), map.resolution_m(), map.cells_per_meter(), out.i) &&
+         world_to_cell_axis(y, map.origin_y_m(), map.resolution_m(), map.cells_per_meter(), out.j);
+}
+
 bool detail::MotionSweep::valid() const {
   return valid_map(map) && valid_vehicle(vehicle) && valid_config(config);
 }
