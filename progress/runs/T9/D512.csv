@@ -1,0 +1,2 @@
+scene,start_x,start_y,start_yaw,goal_x,goal_y,goal_yaw,hubs,edges,sparse,sparse_reason,sparse_cost,sparse_expanded,dense,dense_reason,dense_cost,dense_expanded,commands,halton_samples
+D,14.900000000,6.100000000,1.570796327,32.100000000,35.100000000,1.570796327,91,260,feasible,none,55.498216056,223,feasible,none,49.351234774,1274,38,512

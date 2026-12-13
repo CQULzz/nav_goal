@@ -13,6 +13,9 @@ add_library(nav_goal src/model.cpp src/scenes.cpp src/footprint.cpp src/motion.c
                      src/dense.cpp src/seeds.cpp src/roadmap.cpp src/sparsify.cpp src/route.cpp)
 target_include_directories(nav_goal PUBLIC include)
 
+add_executable(mvp apps/mvp.cpp)
+target_link_libraries(mvp PRIVATE nav_goal)
+
 enable_testing()
 find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
 # Adding tests/T1_scenes.cpp or tests/T1_scenes.py registers a standalone test.
@@ -23,6 +26,8 @@ foreach(suite IN LISTS suites)
     add_executable(${name} "${suite}")
     target_link_libraries(${name} PRIVATE nav_goal)
     add_test(NAME ${name} COMMAND $<TARGET_FILE:${name}>)
+  elseif(name STREQUAL "T9_mvp")
+    add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}" "${suite}" $<TARGET_FILE:mvp>)
   else()
     add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}" "${suite}")
   endif()

@@ -69,15 +69,20 @@ Scene::Scene(SceneId id, std::uint32_t seed)
       }
       break;
     }
+    case SceneId::CExit:
+    case SceneId::CNoBay:
     case SceneId::C:
     case SceneId::D:
     case SceneId::DSealed: {
       std::fill(cells_.begin(), cells_.end(), wall);
       auto valley = known(0);
       valley.cell.score[2] = valley.cell.score[6] = .80;
-      paint(10, 2, 20, 10, grass);
-      paint(14.2, 10, 15.8, id == SceneId::C ? 26 : 34, valley);
-      if (id != SceneId::C) {
+      const bool branch = id == SceneId::D || id == SceneId::DSealed;
+      // Keep both endpoint poses valid while narrowing the southern exit
+      // or removing the entire turning area for the static controls.
+      paint(14.2, 2, 15.8, branch ? 34 : 26, valley);
+      if (id != SceneId::CNoBay) paint(10, id == SceneId::CExit ? 6 : 2, 20, 10, grass);
+      if (branch) {
         paint(20, 4, 28, 8, grass);    // East branch
         paint(28, 2, 36, 10, grass);   // Widened corner
         paint(30, 10, 34, id == SceneId::DSealed ? 30 : 32, grass);

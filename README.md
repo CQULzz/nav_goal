@@ -58,3 +58,14 @@ flowchart LR
 源码入口为 [model.hpp](include/nav_goal/model.hpp) 和 [model.cpp](src/model.cpp)。新增 .cpp 源文件要加入 [CMakeLists.txt](CMakeLists.txt) 的 nav_goal 库。测试可参考 [T0_contract.cpp](tests/T0_contract.cpp) 和 [T0_relay.py](tests/T0_relay.py)。构建输出在 `build/offline/`，可删除本地构建缓存后重新配置。回执保存在 `progress/runs/`，请勿清理。
 
 [课题需求摘编](tasks/ORIGINAL_TASK_SPEC.md) 记录研究问题与假设。[任务书](tasks/TASK_BREAKDOWN.md) 提供可执行验收条件。[设计](design/CONTRACTS.md) 给出地图坐标、算例和算法边界。[决策](progress/DECISIONS.md) 记录取舍。
+
+## 静态回放
+
+运行 `python3 scripts/bootstrap.py` 构建后，可以复现[六个场景的静态对照图](progress/runs/T9/mvp.svg)。
+
+```sh
+build/offline/mvp all build/static
+python3 scripts/plot_mvp.py build/static build/static/mvp.svg
+```
+
+多配置生成器使用 `build/offline/Debug/mvp`。将 `all` 换为 `A`、`B`、`C`、`C_exit`、`C_no_bay` 或 `D` 可单独运行。输出目录内包括地形、节点、有向边、轨迹样本和查询统计。命令最后可指定 Halton 补点数，默认 64。完整地图仅用于这项静态实验。

@@ -6,7 +6,7 @@
 
 namespace nav_goal {
 
-enum class SceneId { A, B, C, D, ANoisy, BNoWestLimit, DSealed, Probes };
+enum class SceneId { A, B, C, D, ANoisy, BNoWestLimit, DSealed, Probes, CExit, CNoBay };
 enum class TerrainStatus { Unknown, Known, HardObstacle, OutOfBounds, Invalid };
 enum class TerrainSource { None, Synthetic };
 
